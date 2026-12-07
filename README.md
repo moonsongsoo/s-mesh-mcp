@@ -11,36 +11,23 @@ You connect by signing in to s-mesh.com once (OAuth), like any other connector.
 
 ## Set up
 
-You need an S-Mesh account (sign in at <https://s-mesh.com/>).
-
-**Claude Code** — run this once (or just ask Claude: *"install the S-Mesh MCP from github.com/moonsongsoo/s-mesh-mcp"*):
+You need an S-Mesh account. Ask Claude Code *"install the S-Mesh MCP from github.com/moonsongsoo/s-mesh-mcp"*, or run:
 
 ```sh
 claude mcp add --scope user --transport http s-mesh https://s-mesh.com/mcp
 ```
 
-Then in Claude Code run `/mcp`, pick `s-mesh` → **Authenticate**. Your browser opens the s-mesh.com sign-in; sign in and press
-**허용 (Allow)**. That is all: no token to copy, and Claude Code renews the sign-in by itself.
+The first time Claude uses it (`/mcp` → `s-mesh` → **Authenticate**), your browser opens s-mesh.com: sign in if you are not
+signed in already. That is all; Claude Code keeps the sign-in from then on.
 
-**Other MCP clients** (Claude Desktop custom connectors and others with OAuth): add a remote MCP server at `https://s-mesh.com/mcp`;
-they find the sign-in the same way (OAuth 2.1 with PKCE, dynamic client registration).
-
-**Clients without OAuth:** make a token on the S-Mesh page (account menu at the top left → **MCP Tokens…** → **New Token**; it is
-shown once) and send it as a header:
-
-```sh
-claude mcp add --scope user --transport http s-mesh https://s-mesh.com/mcp --header "Authorization: Bearer smesh_…"
-```
-
-To use it, keep an S-Mesh page open (<https://s-mesh.com/home/>), signed in, with **Claude Control: On** in the account menu (the
-default). Then ask, for example: *"Open my seat model from My Files in S-Mesh and show only the parts thinner than 1 mm."*
+Keep an S-Mesh page open (<https://s-mesh.com/home/>), signed in, with **Claude Control: On** in the account menu (the default),
+and ask, for example: *"Open my seat model from My Files in S-Mesh and show only the parts thinner than 1 mm."*
 
 ## What a connection can do
 
-- A connection (sign-in or token) reaches **only your own S-Mesh pages** (signed in as you, Claude Control on). It cannot see or drive anyone else's.
+- A connection reaches **only your own S-Mesh pages** (signed in as you, Claude Control on). It cannot see or drive anyone else's.
 - While Claude drives a page, its top bar shows **Claude**; press it to stop Claude, or turn Claude Control off in the account menu.
-- **MCP Tokens…** on the S-Mesh page lists your tokens (× revokes one) and the apps connected by sign-in (**Disconnect**); either stops at once.
-- The server keeps only hashes of tokens. Treat a token like a password; do not put it in shared files or repositories.
+- The account menu → **MCP Tokens…** lists the connected apps; **Disconnect** stops one at once.
 
 ## How it works
 
@@ -70,10 +57,15 @@ See [examples/](examples/): a deck from your computer, parts by thickness, a car
 
 | Message | |
 |---|---|
-| `401`, "Needs authentication" | sign in again (`/mcp` → s-mesh → Authenticate), or the token was revoked: make a new one |
+| `401`, "Needs authentication" | sign in again: `/mcp` → s-mesh → Authenticate |
 | "No S-Mesh page of yours is open" | open <https://s-mesh.com/home/>, sign in, keep Claude Control on |
 | "… is in the background …" | on a phone or tablet, bring S-Mesh to the front; commands wait about 20 s |
 | "give myfiles:<name> or upload:<id>" | a path on your computer was given: send the file with `upload_file` first |
+
+## Clients without sign-in (OAuth)
+
+A web site that connects gets a consent page first. A client that cannot sign in at all can use a token instead: the account
+menu → **MCP Tokens…** → **New Token** (shown once), sent as the header `Authorization: Bearer smesh_…`.
 
 ## About
 
