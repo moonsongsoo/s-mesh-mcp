@@ -1,0 +1,550 @@
+# S-Mesh MCP tools
+
+Generated from the live server's tool list (2026-12-08, 63 tools). Do not edit by hand.
+
+## Connection and files
+
+### `live_pages`
+
+Your S-Mesh pages open now (https://s-mesh.com/home/, signed in as the token's account, Claude Control on): page id, device, view size, model, state, which one is the target.
+
+_No parameters._
+
+### `target`
+
+Which of your open S-Mesh pages the other tools drive: latest (the most recently active, also the default when none was picked) or a page id from live_pages; none lets go of the page. Every change shows at once on that device; the page's top bar shows Claude while it is the target.
+
+| Parameter | Type | |
+|---|---|---|
+| `page` (required) | string |  |
+
+### `screenshot`
+
+A picture (JPEG) of the 3D view on the target page as it is now.
+
+_No parameters._
+
+### `upload_file`
+
+Hand a file (a k deck, an include, a STEP or a .cae3d) to S-Mesh, base64, in pieces for a big one: the first call (without upload) gives an upload id; send the next pieces with it; end: false on every piece but the last (default true). At most about 40 MB of file per call. Then pass "upload:<id>" as a path to open_files, include_add or open_results. Kept 10 minutes.
+
+| Parameter | Type | |
+|---|---|---|
+| `name` (required) | string |  |
+| `content_base64` (required) | string |  |
+| `upload` | string |  |
+| `end` | boolean |  |
+
+## S-Mesh commands
+
+These run on the page chosen with `target` (the most recently active one by default). Parts are named by index, name, a name pattern with `*`, or `pid:<PID>`.
+
+### `includes`
+
+The include files of the k deck as a tree (2026-12-06): id, parent, the file name written in the deck, loaded (opened with the model), transform (*INCLUDE_TRANSFORM: TRANID and id offsets), parts (with their *PART card in that file), and focus: the file worked on (0 = the whole model).
+
+_No parameters._
+
+### `include_focus`
+
+Work on one include file (its id from includes; with the files it includes): the other files' parts and the deck's are faint and see-through, and out of the list, finds, selection, show / hide, colours and Fit. id 0: the whole model again (the deck's icon). Also the file icon that opens and shuts the tree (open).
+
+| Parameter | Type | |
+|---|---|---|
+| `id` | integer |  |
+| `open` | boolean |  |
+
+### `include_add`
+
+Add include files the deck names but that were not opened (the dashed icons in the include tree): each is matched by its file name; one file with id takes the name of that include line. The deck is read again; colours, glass, steel, lines and hidden stay by PID.
+
+| Parameter | Type | |
+|---|---|---|
+| `paths` (required) | array of string | Files: `"myfiles:<name>"` (My Files) or `"upload:<id>"` (from `upload_file`) |
+| `id` | integer |  |
+
+### `part_list`
+
+On a narrow screen (phone upright) the part list is a drawer under the view, shut at first: open or shut it (open: true / false; leave out to only ask). Elsewhere the list is always shown.
+
+| Parameter | Type | |
+|---|---|---|
+| `open` | boolean |  |
+
+### `parts`
+
+List the parts of the open model: index, name, PID, hidden, selected, colour set by the user, glass, steel, feature / mesh lines, triangles. Filter by name pattern (* = anything) and page with offset / limit.
+
+| Parameter | Type | |
+|---|---|---|
+| `match` | string | Name pattern, * = anything (any case) |
+| `only` | `all` · `selected` · `hidden` · `shown` |  |
+| `offset` | integer |  |
+| `limit` | integer |  |
+
+### `select`
+
+Select parts (as a tap on a part in the view or its row in the part list). mode: set (only these, default), add, remove, toggle.
+
+| Parameter | Type | |
+|---|---|---|
+| `parts` (required) | array of integer or string | Parts: list indexes (from the parts command), exact names, name patterns with * (any case) or "pid:<PID>" |
+| `mode` | `set` · `add` · `remove` · `toggle` |  |
+
+### `select_all`
+
+Select all shown parts (hidden ones stay out), as Select All or Ctrl/Cmd+A.
+
+_No parameters._
+
+### `select_none`
+
+Unselect all parts.
+
+_No parameters._
+
+### `hide`
+
+Hide parts (as the eye in the part list: the selection stays). Undo with undo_hidden.
+
+| Parameter | Type | |
+|---|---|---|
+| `parts` (required) | array of integer or string | Parts: list indexes (from the parts command), exact names, name patterns with * (any case) or "pid:<PID>" |
+
+### `show`
+
+Show hidden parts again (as the eye in the part list).
+
+| Parameter | Type | |
+|---|---|---|
+| `parts` (required) | array of integer or string | Parts: list indexes (from the parts command), exact names, name patterns with * (any case) or "pid:<PID>" |
+
+### `show_only`
+
+Show these parts and hide all others (one undo step), as the context menu's Show Only.
+
+| Parameter | Type | |
+|---|---|---|
+| `parts` (required) | array of integer or string | Parts: list indexes (from the parts command), exact names, name patterns with * (any case) or "pid:<PID>" |
+
+### `show_all`
+
+Show all parts.
+
+_No parameters._
+
+### `hide_all`
+
+Hide all parts (no button in the part list since 2026-12-05).
+
+_No parameters._
+
+### `invert_hidden`
+
+Swap shown and hidden parts.
+
+_No parameters._
+
+### `undo_hidden`
+
+Undo the last show or hide (up to 100 steps).
+
+_No parameters._
+
+### `color`
+
+Colour parts as the colour balls and the context menu's Color: a hex colour (#rrggbb, the finish stays), or steel, glass, solid (glass off, colour stays), part_colors (each part its own colour, opaque), mat_colors / section_colors (each material / section its own colour: the parts of one MID / SECID alike; the last ball in the M / S list), or a ball name: white, grey, black, red, blue, yellow. Without parts: the selected (shown) parts, or all shown parts when none is selected.
+
+| Parameter | Type | |
+|---|---|---|
+| `color` (required) | string |  |
+| `parts` | array of integer or string | Parts: list indexes (from the parts command), exact names, name patterns with * (any case) or "pid:<PID>" |
+
+### `ball_color`
+
+Give a plain colour ball (white, grey, black, red, blue, yellow) a colour of its own, as a 0.5 s press on the ball (kept for the account: setting.json); reset: its first colour. Then color with that ball name uses it. Without color / reset: the balls' colours now.
+
+| Parameter | Type | |
+|---|---|---|
+| `ball` | `white` · `grey` · `black` · `red` · `blue` · `yellow` |  |
+| `color` | string |  |
+| `reset` | boolean |  |
+
+### `lines`
+
+Feature lines (outlines, folds, part borders) or mesh lines (every element edge) on or off, as the two buttons beside the colour balls and View → Feature / Mesh Lines. on omitted: toggle. Without parts: the selected (shown) parts, or all parts (the view's setting).
+
+| Parameter | Type | |
+|---|---|---|
+| `kind` (required) | `feat` · `mesh` |  |
+| `on` | boolean |  |
+| `parts` | array of integer or string | Parts: list indexes (from the parts command), exact names, name patterns with * (any case) or "pid:<PID>" |
+
+### `presets`
+
+The open model's view presets (up to 5, the numbers in the column above the colour balls): for each, when it was saved, how many parts it hides, its look and camera. Kept with the model in the account (every device that opens it has them).
+
+_No parameters._
+
+### `save_preset`
+
+Keep the view as it is now as the next view preset (the + above the colour balls): each part's shown / hidden, colour, glass, steel and lines; Realistic / Basic, Solid / Translucent, perspective / orthographic, background, the view's lines; the camera. Up to 5.
+
+_No parameters._
+
+### `show_preset`
+
+Show a view preset (a tap on its number above the colour balls): its hidden parts, colours, look and camera come back.
+
+| Parameter | Type | |
+|---|---|---|
+| `n` (required) | integer |  |
+
+### `delete_preset`
+
+Delete a view preset (the − at the left of a tapped number); the ones above it move down a number.
+
+| Parameter | Type | |
+|---|---|---|
+| `n` (required) | integer |  |
+
+### `settings`
+
+File → Settings → Visualization: gloss 0 (matte) … 50 (default) … 100 (glossy), glass_transparency 20 … 95 % (how see-through the Glass parts are, default 68), section_hidden_transparency 20 … 100 % (the half a section does not show, drawn as glass; default 90, 100 = not drawn), perspective 10 … 75 (the field of view in degrees: how strong the perspective is, default 35; the model keeps its size on screen), turn_about model (the shown parts' centre, default) or view (the view's centre), palette standard (the standard part colours) or vivid, mesh_line_color auto or #rrggbb (the mesh lines' colour; auto: dark on a light background, light on a dark one), mesh_line_width 1 … 4 px (default 1), result_only_parts (Settings → Post processing: the parts the results have and the model does not, a dummy, a barrier …) hide / glass (default: always Glass) / part (like the model's parts: contour, part colours), language system (the device's, default) / en / ko / ja / zh / de / fr / es. Kept for the account (every model, every device). Give only what changes; the current values come back.
+
+| Parameter | Type | |
+|---|---|---|
+| `gloss` | number |  |
+| `glass_transparency` | number |  |
+| `section_hidden_transparency` | number |  |
+| `perspective` | number |  |
+| `turn_about` | `model` · `view` |  |
+| `palette` | `standard` · `vivid` |  |
+| `mesh_line_color` | string |  |
+| `mesh_line_width` | number |  |
+| `language` | `system` · `en` · `ko` · `ja` · `zh` · `de` · `fr` · `es` |  |
+| `result_only_parts` | `hide` · `glass` · `part` |  |
+| `assembly_include` | `main` · `sub` | Settings → Assembly: a k deck added as an include (File → Add to Model as Include, open_files as_include) goes into a new main deck (main, default) or into the open deck (sub) |
+
+### `tags`
+
+List the tags on the model (pins with a note; 'user' = the user's, blue 1, 2 …; 'claude' = Claude's, orange C1, C2 …): id, label, by, text, part (name, PID), point (where its node is now), new (the user's tags not read yet; listing them marks them read). Also what is shown and whether Add Tag is waiting for a tap.
+
+| Parameter | Type | |
+|---|---|---|
+| `by` | `all` · `user` · `claude` |  |
+
+### `add_tag`
+
+Put Claude's tag (orange C1, C2 …) on the model with a short note: at point [x, y, z] (the nearest node of the shown parts, or of `part`), or at a point of the view (x, y as fractions, 0,0 top left). The tag sits on that node and follows it.
+
+| Parameter | Type | |
+|---|---|---|
+| `text` | string |  |
+| `point` | array of number |  |
+| `part` | string | Index, name or pid:<PID>: only that part's nodes |
+| `x` | number |  |
+| `y` | number |  |
+
+### `edit_tag`
+
+Change a tag's note (either person's tag).
+
+| Parameter | Type | |
+|---|---|---|
+| `id` (required) | string |  |
+| `text` (required) | string |  |
+
+### `delete_tag`
+
+Delete tags: by id or label ("3", "C2"), or all of one side (who: claude, user) or all.
+
+| Parameter | Type | |
+|---|---|---|
+| `id` | string |  |
+| `who` | `claude` · `user` · `all` |  |
+
+### `show_tags`
+
+Which tags are shown: all, user (the user's), claude (Claude's) or none; look_at: a tag id or label to look at (the camera turns to it, same distance).
+
+| Parameter | Type | |
+|---|---|---|
+| `show` | `all` · `user` · `claude` · `none` |  |
+| `look_at` | string |  |
+
+### `tag_pick`
+
+Add Tag as the person does it: the next tap on the model puts the user's tag there (on: false stops).
+
+| Parameter | Type | |
+|---|---|---|
+| `on` | boolean |  |
+
+### `section`
+
+The section view: a plane square to the x, y or z axis cuts the model (the Section button: O → X → Y → Z). axis 'o' takes it away. at: the plane's coordinate (model units, mm; default the whole model's middle). side: '+' the +axis half solid, '-' the −axis half, '0' only the section's lines; the other half is glass and not picked (+axis) instead of the lower. Without parameters: what it is now, with the slider's range
+
+| Parameter | Type | |
+|---|---|---|
+| `axis` | `o` · `x` · `y` · `z` |  |
+| `at` | number |  |
+| `side` | `+` · `-` · `0` |  |
+
+### `movie`
+
+Make a movie (MP4, 1920×1080, the Movie button beside Capture): with results of two states or more open, every state as the view shows it (about 5 s, or seconds); otherwise (or kind turn) one turn round the model about the vertical axis (4 s, or seconds). Saved to path.
+
+| Parameter | Type | |
+|---|---|---|
+| `path` (required) | string | A file name; the file comes back in the answer |
+| `kind` | `auto` · `results` · `turn` |  |
+| `seconds` | number |  |
+
+### `look`
+
+The look of the view (View menu): render realistic (reflections, default) or basic (flat lighting); mode solid or translucent (see inside); projection perspective or orthographic; background white, grey (default), black or #rrggbb. Give only what changes; the current look comes back.
+
+| Parameter | Type | |
+|---|---|---|
+| `render` | `realistic` · `basic` |  |
+| `mode` | `solid` · `translucent` |  |
+| `projection` | `perspective` · `orthographic` |  |
+| `background` | string |  |
+
+### `view`
+
+Fit (the shown parts fill the view, same direction) or a fixed view: bird (bird's eye), left (from -y), right (from +y), top (from +z), bottom (from -z). Fixed views keep the distance and zoom; add fit: true to fill the view too.
+
+| Parameter | Type | |
+|---|---|---|
+| `name` (required) | `fit` · `bird` · `left` · `right` · `top` · `bottom` |  |
+| `fit` | boolean |  |
+
+### `camera`
+
+Move the camera as a finger or the mouse would, about the point looked at: turn (degrees: right = the model turns right, up = the model tips back), roll (degrees, about the line of sight), zoom (× bigger on screen; 0.5 = half), pan (fractions of the view's height: right, up), target (look at this point [x,y,z], same direction). Or set: {pos, target, up} as the state command gives. Applied in that order; the camera comes back.
+
+| Parameter | Type | |
+|---|---|---|
+| `turn` | object |  |
+| `roll` | number |  |
+| `zoom` | number |  |
+| `pan` | object |  |
+| `target` | array of number |  |
+| `set` | object |  |
+
+### `part_at`
+
+Which part is at a point of the view: x, y as fractions of the view (0,0 top left; 0.5,0.5 the centre).
+
+| Parameter | Type | |
+|---|---|---|
+| `x` (required) | number |  |
+| `y` (required) | number |  |
+
+### `capture`
+
+Capture the view as the Capture button: a PNG at 2× the view's resolution with a transparent background (the model only), written to path.
+
+| Parameter | Type | |
+|---|---|---|
+| `path` (required) | string | A file name; the file comes back in the answer |
+
+### `state`
+
+What is open and how it looks: model name, sources, parts / shown / selected counts, unsaved changes, the look, the lines, the camera, the settings, the status line.
+
+_No parameters._
+
+### `new_model`
+
+File → New: close the model (unsaved changes are dropped).
+
+_No parameters._
+
+### `open_results`
+
+File → Open Results: a view3d.bin (a 3D view file of a run) or a d3plot family (d3plot, d3plot01 …, all given; converted to a view3d.bin on the S-Mesh server, needs a signed-in page: a live target) drawn on the open model, part by part by PID: the deformed shape over time and a contour.
+
+| Parameter | Type | |
+|---|---|---|
+| `paths` (required) | array of string | Files: `"myfiles:<name>"` (My Files) or `"upload:<id>"` (from `upload_file`) |
+
+### `results`
+
+The results shown on the model (after open_results): pick the state (frame, 0 = first, -1 = last, or time: the nearest state), the contour (field: a key from fields, or parts for the parts' own colours), play the animation or stop it, close them. Returns what is shown.
+
+| Parameter | Type | |
+|---|---|---|
+| `frame` | integer |  |
+| `time` | number |  |
+| `field` | string |  |
+| `play` | boolean |  |
+| `close` | boolean |  |
+| `max` | number,null | the top of the colour scale of the shown field (above 0; null: the field's own maximum). 0 and below show in silver |
+| `ref` | any | the reference point (as in a 3D results view): [x, y, z] (the result node nearest that model point as shown), "pick" (the next tap on the model sets it), or null (off). The model is drawn with its displacement taken off; the displacement field u becomes \|u − u_ref\| |
+
+### `open_files`
+
+File → Open (or Add to Model with add: true): CAE3D, STEP (.step .stp) or LS-DYNA k (.k .key .dyn .inc, give a deck with its include files together). Open replaces the model without asking about unsaved changes.
+
+| Parameter | Type | |
+|---|---|---|
+| `paths` (required) | array of string | Files: `"myfiles:<name>"` (My Files) or `"upload:<id>"` (from `upload_file`) |
+| `add` | boolean |  |
+| `as_include` | boolean | File → Add to Model as Include: the k deck (with its includes) becomes an include of the open k deck, as Settings → Assembly says (settings assembly_include) |
+
+### `save`
+
+File → Save As (format cae3d: S-Mesh's own file with the colours, glass, steel and lines of the parts) or Export as LS-DYNA k (format k), written to path. A deck with include files is written as a zip of one folder (the deck and every include file, include paths cut to bare names): give a .zip path.
+
+| Parameter | Type | |
+|---|---|---|
+| `path` (required) | string | A file name; the file comes back in the answer |
+| `format` | `cae3d` · `k` |  |
+
+### `my_files`
+
+File → My Files: the account's .cae3d files on the server (the same on every device): name, size, when and on which device saved, where it is open. Needs a signed-in page.
+
+_No parameters._
+
+### `open_my_file`
+
+Open a file from My Files (to have the same model on another device). Like any model opened on a signed-in page, this page takes it over; its settings come from the account.
+
+| Parameter | Type | |
+|---|---|---|
+| `name` (required) | string |  |
+
+### `reopen`
+
+Reopen (the icon in the middle of a locked page): load the model here again when it was opened on another device; this page then holds it (latest settings from the account) and the other page is locked.
+
+_No parameters._
+
+### `session`
+
+The editing session of the open model: its fingerprint, whether this page holds it (else locked: black and white, only reopen works) and on which device it is open.
+
+_No parameters._
+
+### `save_my_file`
+
+File → Save to My Files: the open model as a .cae3d on the server (name: default the model's; a different file with that name stays and this one gets "name 2"). Its settings (colours, hidden parts, look) are kept in the account anyway.
+
+| Parameter | Type | |
+|---|---|---|
+| `name` | string |  |
+
+### `delete_my_file`
+
+Delete a file from My Files (cannot be undone: ask the user first).
+
+| Parameter | Type | |
+|---|---|---|
+| `name` (required) | string |  |
+
+### `select_color`
+
+Select the parts of one colour, hidden ones too (the button beside Select All / Unselect All: a ball for each colour the parts have now). Without color: the colours in use (hex, steel, glass, how many parts, how many hidden), the most used first. color: #rrggbb (as drawn; add steel or glass when it is one), or the number of the colour in that list (1 = the most used). mode set (default) or add.
+
+| Parameter | Type | |
+|---|---|---|
+| `color` | string or integer |  |
+| `steel` | boolean |  |
+| `glass` | boolean |  |
+| `mode` | `set` · `add` |  |
+
+### `part_card`
+
+The *PART card of a part as in its k file (a 0.5 s press on its row): keyword, '$' comment lines, the fields and their values; it also opens the card window.
+
+| Parameter | Type | |
+|---|---|---|
+| `part` (required) | integer or string |  |
+
+### `set_part_card`
+
+Change values of a part's *PART card (TITLE, SECID, MID, EOSID, HGID, GRAV, ADPOPT, TMID, and the *PART_CONTACT / *PART_INERTIA fields): written into the model's k file. PID cannot be changed.
+
+| Parameter | Type | |
+|---|---|---|
+| `part` (required) | integer or string |  |
+| `values` (required) | object |  |
+
+### `list_mode`
+
+What the part list lists (the pull-down left of Select All): part (default), mat (materials: their parts' MID) or section (SECID; with thickness).
+
+| Parameter | Type | |
+|---|---|---|
+| `mode` (required) | `part` · `mat` · `section` |  |
+
+### `refs`
+
+The materials (MAT) or sections (SECTION) of the model: ID, keyword, title, thickness (sections), the parts using it (indexes), and whether they are all hidden / all selected.
+
+| Parameter | Type | |
+|---|---|---|
+| `kind` (required) | `MAT` · `SECTION` |  |
+
+### `find_parts`
+
+Find parts (PART: words in the name or PID; conditions on pid, secid, mid, shells, solids, lines, nodes), or materials (MAT) or sections (SECTION) by words (in ID, name, keyword) and card values (field=value, != < > <= >=, e.g. 't1<1', 'sigy>300', 'elform=16', 'thick<1.2'; all must hold) and the parts using them, as the find box above the M / S list. action: none (only list), select (only these parts), add, show_only, hide, show. list: also switch the part list to that kind with the query in its box (default true).
+
+| Parameter | Type | |
+|---|---|---|
+| `kind` (required) | `PART` · `MAT` · `SECTION` |  |
+| `query` (required) | string |  |
+| `action` | `none` · `select` · `add` · `show_only` · `hide` · `show` |  |
+| `list` | boolean |  |
+
+### `select_ref`
+
+Select the parts of materials / sections (as a tap on their rows): mode set (only these), add, remove.
+
+| Parameter | Type | |
+|---|---|---|
+| `kind` (required) | `MAT` · `SECTION` |  |
+| `ids` (required) | array of integer or string |  |
+| `mode` | `set` · `add` · `remove` |  |
+
+### `hide_ref`
+
+Hide the parts of materials / sections (their eye in the list).
+
+| Parameter | Type | |
+|---|---|---|
+| `kind` (required) | `MAT` · `SECTION` |  |
+| `ids` (required) | array of integer or string |  |
+
+### `show_ref`
+
+Show the parts of materials / sections again.
+
+| Parameter | Type | |
+|---|---|---|
+| `kind` (required) | `MAT` · `SECTION` |  |
+| `ids` (required) | array of integer or string |  |
+
+### `ref_card`
+
+The card of a material (*MAT_…) or section (*SECTION_…) as in the k file (a 0.5 s press on its row): keyword, '$' lines, fields named by the '$#' line; also opens the card window.
+
+| Parameter | Type | |
+|---|---|---|
+| `kind` (required) | `MAT` · `SECTION` |  |
+| `id` (required) | integer or string |  |
+
+### `set_ref_card`
+
+Change values of a material's or section's card by field name (as in its '$#' line, e.g. ro, e, sigy, t1): written into the model's k file. The ID cannot be changed.
+
+| Parameter | Type | |
+|---|---|---|
+| `kind` (required) | `MAT` · `SECTION` |  |
+| `id` (required) | integer or string |  |
+| `values` (required) | object |  |
+
