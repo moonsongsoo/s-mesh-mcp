@@ -14,11 +14,12 @@ You connect by signing in to s-mesh.com once (OAuth), like any other connector.
 You need an S-Mesh account. Ask Claude Code *"install the S-Mesh MCP from github.com/moonsongsoo/s-mesh-mcp"*, or run:
 
 ```sh
-claude mcp add --scope user --transport http s-mesh https://s-mesh.com/mcp
+claude mcp add --scope user --transport http s-mesh https://s-mesh.com/mcp && claude mcp login s-mesh
 ```
 
-The first time Claude uses it (`/mcp` → `s-mesh` → **Authenticate**), your browser opens s-mesh.com: sign in if you are not
-signed in already. That is all; Claude Code keeps the sign-in from then on.
+Run it in a terminal (on a Mac: the Terminal app). A browser opens s-mesh.com: sign in if you are not signed in already. That is
+all; Claude Code keeps the sign-in from then on. Claude Code sessions started after this have S-Mesh; one that was already open
+does not (start a new one). `--scope user` makes it work in every folder (without it, only in the folder you ran it in).
 
 Keep an S-Mesh page open (<https://s-mesh.com/home/>), signed in, with **Claude Control: On** in the account menu (the default),
 and ask, for example: *"Open my seat model from My Files in S-Mesh and show only the parts thinner than 1 mm."*
@@ -57,7 +58,7 @@ See [examples/](examples/): a deck from your computer, parts by thickness, a car
 
 | Message | |
 |---|---|
-| `401`, "Needs authentication" | sign in again: `/mcp` → s-mesh → Authenticate |
+| `401`, "Needs authentication" | sign in again: run `claude mcp login s-mesh` in a terminal |
 | "No S-Mesh page of yours is open" | open <https://s-mesh.com/home/>, sign in, keep Claude Control on |
 | "… is in the background …" | on a phone or tablet, bring S-Mesh to the front; commands wait about 20 s |
 | "give myfiles:<name> or upload:<id>" | a path on your computer was given: send the file with `upload_file` first |
