@@ -1,6 +1,6 @@
 # S-Mesh MCP tools
 
-Generated from the live server's tool list (2026-12-10, 63 tools). Do not edit by hand.
+Generated from the live server's tool list (2026-12-11, 66 tools). Do not edit by hand.
 
 ## Connection and files
 
@@ -280,6 +280,30 @@ Add Tag as the person does it: the next tap on the model puts the user's tag the
 | Parameter | Type | |
 |---|---|---|
 | `on` | boolean |  |
+
+### `penetration_check`
+
+Skills → Penetration Check: on this device, between the shown parts (with parts selected: a pair needs a selected one) — surfaces that cut through each other (kind cut; depth: how far the piercing element's corners reach past the other's face) and nodes closer to another part than the half shell thicknesses (kind thickness, as LS-DYNA's initial penetration; solids 0). between_files (default when the deck has include files): only pairs from different include files (a dummy and a seat, not the parts inside one dummy); thickness (default true). Then the parts that penetrate are red and the other shown parts glass (penetration_restore puts the colours back). Returns the pairs, deepest first (at most `limit`, default 100).
+
+| Parameter | Type | |
+|---|---|---|
+| `between_files` | boolean |  |
+| `thickness` | boolean |  |
+| `limit` | integer |  |
+
+### `penetration_look`
+
+Look at a pair from the last penetration check (n: its place in the list, 0 = deepest): the camera turns to the point.
+
+| Parameter | Type | |
+|---|---|---|
+| `n` (required) | integer |  |
+
+### `penetration_restore`
+
+Put back the colours from before the penetration check (Skills → Restore Colours).
+
+_No parameters._
 
 ### `section`
 
