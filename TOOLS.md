@@ -307,15 +307,15 @@ Skills → Penetration Check: on this device, between the shown parts (with part
 
 ### `penetration_look`
 
-Look at a pair from the last penetration check (n: its place in the list, 0 = deepest): the camera turns to the point.
+Show one pair from the last penetration check alone (n: its place in the list, 0 = deepest): only its two parts shown, only its nodes as white dots, the camera turned to the point. n left out: every part and dot of the check again (as tapping the same row again).
 
 | Parameter | Type | |
 |---|---|---|
-| `n` (required) | integer |  |
+| `n` | integer |  |
 
 ### `penetration_restore`
 
-Put back the colours from before the penetration check and take the white dots away (Skills → Restore Colours).
+Put back the colours (and the shown parts) from before the penetration check, take the white dots away and clear the check's list (the round arrow at the top right of the 3D view).
 
 _No parameters._
 
