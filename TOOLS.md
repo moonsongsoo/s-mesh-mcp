@@ -240,7 +240,7 @@ File → Settings → Visualization: gloss 0 (matte) … 50 (default) … 100 (g
 
 ### `tags`
 
-List the tags on the model (pins with a note; 'user' = the user's, blue 1, 2 …; 'claude' = Claude's, orange C1, C2 …): id, label, by, text, part (name, PID), point (where its node is now), new (the user's tags not read yet; listing them marks them read). Also what is shown and whether Add Tag is waiting for a tap.
+List the tags on the model (pins with a note; 'user' = the user's, blue 1, 2 …; 'claude' = Claude's, orange C1, C2 …): id, label, by, on (what it marks: node, element — an element face, its corners given — or part), text, part (name, PID), point (where its node, or the element's centre, is now), new (the user's tags not read yet; listing them marks them read). Also what is shown and whether Add Tag is waiting for a tap.
 
 | Parameter | Type | |
 |---|---|---|
@@ -248,11 +248,12 @@ List the tags on the model (pins with a note; 'user' = the user's, blue 1, 2 …
 
 ### `add_tag`
 
-Put Claude's tag (orange C1, C2 …) on the model with a short note: at point [x, y, z] (the nearest node of the shown parts, or of `part`), or at a point of the view (x, y as fractions, 0,0 top left). The tag sits on that node and follows it.
+Put Claude's tag (orange C1, C2 …) on the model with a short note: at point [x, y, z] (the nearest node of the shown parts, or of `part`), or at a point of the view (x, y as fractions, 0,0 top left). on: what it marks — node (default: that node, a dot), element (the element face there: its outline is drawn) or part (the whole part: its name shows before the note). The tag follows the model when results move it.
 
 | Parameter | Type | |
 |---|---|---|
 | `text` | string |  |
+| `on` | `node` · `element` · `part` |  |
 | `point` | array of number |  |
 | `part` | string | Index, name or pid:<PID>: only that part's nodes |
 | `x` | number |  |
@@ -287,11 +288,12 @@ Which tags are shown: all, user (the user's), claude (Claude's) or none; look_at
 
 ### `tag_pick`
 
-Add Tag as the person does it: the next tap on the model puts the user's tag there (on: false stops).
+Add Tag as the person does it: the next tap on the model puts the user's tag there (on: false stops); kind: node, element or part (Tags → Tag on, kept in this browser).
 
 | Parameter | Type | |
 |---|---|---|
 | `on` | boolean |  |
+| `kind` | `node` · `element` · `part` |  |
 
 ### `penetration_check`
 
