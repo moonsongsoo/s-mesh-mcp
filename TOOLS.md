@@ -1,6 +1,6 @@
 # S-Mesh MCP tools
 
-Generated from the live server's tool list (2026-12-11, 69 tools). Do not edit by hand.
+Generated from the live server's tool list (2026-12-11, 71 tools). Do not edit by hand.
 
 ## Connection and files
 
@@ -503,6 +503,25 @@ Show contacts on the model (switches the part list to C): index (its place in co
 |---|---|---|
 | `index` | integer |  |
 | `cid` | integer |  |
+
+### `contact_card`
+
+The card of a contact (*CONTACT_…) as in its k file (a 0.5 s press on its row in the C list): keyword, '$' lines, fields named by the '$#' line or the manual's order (CID HEADING, card 1 SSID MSID SSTYP MSTYP …, card 2 FS FD DC VC VDC PENCHK BT DT, card 3 SFS SFM …, optional cards A to F: SOFT SBOPT DEPTH …); also opens the card window. index (its place in contacts) or cid.
+
+| Parameter | Type | |
+|---|---|---|
+| `index` | integer |  |
+| `cid` | integer |  |
+
+### `set_contact_card`
+
+Change values of a contact's card by field name (e.g. fs, fd, vdc, sfs, sfm, soft, sbopt, depth, ignore; cid, heading): written into the model's k file, the contacts are read again. index or cid picks the contact.
+
+| Parameter | Type | |
+|---|---|---|
+| `index` | integer |  |
+| `cid` | integer |  |
+| `values` (required) | object |  |
 
 ### `select_color`
 
