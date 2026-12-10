@@ -85,14 +85,17 @@ On a narrow screen (phone upright) the part list is a drawer under the view, shu
 
 ### `parts`
 
-List the parts of the open model: index, name, PID, hidden, selected, colour set by the user, glass, steel, feature / mesh lines, triangles. Filter by name pattern (* = anything) and page with offset / limit.
+List the parts of the open model: index, name, PID, hidden, selected, colour set by the user, glass, steel, feature / mesh lines, triangles. Filter by name pattern (* = anything), by parts (the same names as the other commands: pid ranges, file: include files) and by state; page with offset / limit. brief: only index, PID, name and include file (up to 2000 a page); count: only how many.
 
 | Parameter | Type | |
 |---|---|---|
 | `match` | string | Name pattern, * = anything (any case) |
+| `parts` | array of integer or string | Parts: list indexes (from the parts command), exact names, name patterns with * (any case), "pid:<PID>", a PID range "pid:<from>-<to>" or the parts of include files "file:<file name pattern>" (e.g. "file:dummy_*.k"; the parts of the files it includes too). Names that match nothing are left out and listed as unmatched; nothing matching at all is an error. |
 | `only` | `all` · `selected` · `hidden` · `shown` |  |
 | `offset` | integer |  |
 | `limit` | integer |  |
+| `brief` | boolean |  |
+| `count` | boolean |  |
 
 ### `select`
 
@@ -100,7 +103,7 @@ Select parts (as a tap on a part in the view or its row in the part list). mode:
 
 | Parameter | Type | |
 |---|---|---|
-| `parts` (required) | array of integer or string | Parts: list indexes (from the parts command), exact names, name patterns with * (any case) or "pid:<PID>" |
+| `parts` (required) | array of integer or string | Parts: list indexes (from the parts command), exact names, name patterns with * (any case), "pid:<PID>", a PID range "pid:<from>-<to>" or the parts of include files "file:<file name pattern>" (e.g. "file:dummy_*.k"; the parts of the files it includes too). Names that match nothing are left out and listed as unmatched; nothing matching at all is an error. |
 | `mode` | `set` · `add` · `remove` · `toggle` |  |
 
 ### `select_all`
@@ -121,7 +124,7 @@ Hide parts (as the eye in the part list: the selection stays). Undo with undo_hi
 
 | Parameter | Type | |
 |---|---|---|
-| `parts` (required) | array of integer or string | Parts: list indexes (from the parts command), exact names, name patterns with * (any case) or "pid:<PID>" |
+| `parts` (required) | array of integer or string | Parts: list indexes (from the parts command), exact names, name patterns with * (any case), "pid:<PID>", a PID range "pid:<from>-<to>" or the parts of include files "file:<file name pattern>" (e.g. "file:dummy_*.k"; the parts of the files it includes too). Names that match nothing are left out and listed as unmatched; nothing matching at all is an error. |
 
 ### `show`
 
@@ -129,7 +132,7 @@ Show hidden parts again (as the eye in the part list).
 
 | Parameter | Type | |
 |---|---|---|
-| `parts` (required) | array of integer or string | Parts: list indexes (from the parts command), exact names, name patterns with * (any case) or "pid:<PID>" |
+| `parts` (required) | array of integer or string | Parts: list indexes (from the parts command), exact names, name patterns with * (any case), "pid:<PID>", a PID range "pid:<from>-<to>" or the parts of include files "file:<file name pattern>" (e.g. "file:dummy_*.k"; the parts of the files it includes too). Names that match nothing are left out and listed as unmatched; nothing matching at all is an error. |
 
 ### `show_only`
 
@@ -137,7 +140,7 @@ Show these parts and hide all others (one undo step), as the context menu's Show
 
 | Parameter | Type | |
 |---|---|---|
-| `parts` (required) | array of integer or string | Parts: list indexes (from the parts command), exact names, name patterns with * (any case) or "pid:<PID>" |
+| `parts` (required) | array of integer or string | Parts: list indexes (from the parts command), exact names, name patterns with * (any case), "pid:<PID>", a PID range "pid:<from>-<to>" or the parts of include files "file:<file name pattern>" (e.g. "file:dummy_*.k"; the parts of the files it includes too). Names that match nothing are left out and listed as unmatched; nothing matching at all is an error. |
 
 ### `show_all`
 
@@ -170,7 +173,7 @@ Colour parts as the colour balls and the context menu's Color: a hex colour (#rr
 | Parameter | Type | |
 |---|---|---|
 | `color` (required) | string |  |
-| `parts` | array of integer or string | Parts: list indexes (from the parts command), exact names, name patterns with * (any case) or "pid:<PID>" |
+| `parts` | array of integer or string | Parts: list indexes (from the parts command), exact names, name patterns with * (any case), "pid:<PID>", a PID range "pid:<from>-<to>" or the parts of include files "file:<file name pattern>" (e.g. "file:dummy_*.k"; the parts of the files it includes too). Names that match nothing are left out and listed as unmatched; nothing matching at all is an error. |
 
 ### `ball_color`
 
@@ -190,7 +193,7 @@ Feature lines (outlines, folds, part borders) or mesh lines (every element edge)
 |---|---|---|
 | `kind` (required) | `feat` · `mesh` |  |
 | `on` | boolean |  |
-| `parts` | array of integer or string | Parts: list indexes (from the parts command), exact names, name patterns with * (any case) or "pid:<PID>" |
+| `parts` | array of integer or string | Parts: list indexes (from the parts command), exact names, name patterns with * (any case), "pid:<PID>", a PID range "pid:<from>-<to>" or the parts of include files "file:<file name pattern>" (e.g. "file:dummy_*.k"; the parts of the files it includes too). Names that match nothing are left out and listed as unmatched; nothing matching at all is an error. |
 
 ### `presets`
 
@@ -432,6 +435,7 @@ File → Open (or Add to Model with add: true): CAE3D, STEP (.step .stp) or LS-D
 | `paths` (required) | array of string | Files: `"myfiles:<name>"` (My Files) or `"upload:<id>"` (from `upload_file`) |
 | `add` | boolean |  |
 | `as_include` | boolean | File → Add to Model as Include: the k deck (with its includes) becomes an include of the open k deck, as Settings → Assembly says (settings assembly_include) |
+| `wait` | boolean | false: answer at once and open in the background (big decks to a tablet take longer than a call may wait); state's opening and the status line show how far it is, the model name when done |
 
 ### `save`
 
