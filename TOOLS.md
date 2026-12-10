@@ -243,7 +243,7 @@ File → Settings → Visualization: gloss 0 (matte) … 50 (default) … 100 (g
 
 ### `tags`
 
-List the tags on the model (pins with a note; 'user' = the user's, blue 1, 2 …; 'claude' = Claude's, orange C1, C2 …): id, label, by, on (what it marks: node, element — an element face, its corners given — or part), text, part (name, PID), point (where its node, or the element's centre, is now), new (the user's tags not read yet; listing them marks them read). Also what is shown and whether Add Tag is waiting for a tap.
+List the tags on the model (pins with a note; 'user' = the user's, blue 1, 2 …; 'claude' = Claude's, orange C1, C2 …): id, label, by, on (what it marks: node, element — an element face, its corners given — or part), text, part (name, PID), the deck's numbers as the tag's card shows them (node; element and its corner nodes; elements around a node), point (where its node, or the element's centre, is now), new (the user's tags not read yet; listing them marks them read). Also what is shown and whether Add Tag is waiting for a tap.
 
 | Parameter | Type | |
 |---|---|---|
@@ -282,12 +282,13 @@ Delete tags: by id or label ("3", "C2"), or all of one side (who: claude, user) 
 
 ### `show_tags`
 
-Which tags are shown: all, user (the user's), claude (Claude's) or none; look_at: a tag id or label to look at (the camera turns to it, same distance).
+Which tags are shown: all, user (the user's), claude (Claude's) or none; look_at: a tag id or label to look at (the camera turns to it, same distance); open: a tag's card (its part, node and element numbers), as a tap on the tag.
 
 | Parameter | Type | |
 |---|---|---|
 | `show` | `all` · `user` · `claude` · `none` |  |
 | `look_at` | string |  |
+| `open` | string | A tag id or label whose card opens (the part, node and element numbers, as a tap on the tag); "": shut it |
 
 ### `tag_pick`
 
