@@ -486,13 +486,13 @@ Delete a file from My Files (cannot be undone: ask the user first).
 
 ### `contacts`
 
-The contacts of the k deck (the part list's C mode): index, CID, title, keyword, kind (self: a single-surface contact, drawn silver; surf: surface to surface, each side red on its normal's + side and blue on its − side; nodes: nodes to a surface, the nodes white balls), each side (parts, segments or nodes, how many) and which one is shown (null: all).
+The contacts of the k deck (the part list's C mode): index, CID, title, keyword, kind (self: a single-surface contact, drawn yellow; surf: surface to surface, each side red on its normal's + side and blue on its − side; nodes: nodes to a surface, the nodes white balls), each side (parts, segments or nodes, how many) and which one is shown (null: all).
 
 _No parameters._
 
 ### `show_contact`
 
-Show contacts on the model (switches the part list to C): index (its place in contacts) or cid shows only that one; neither: all of them. The parts in no shown contact are Glass.
+Show contacts on the model (switches the part list to C): index (its place in contacts) or cid shows only that one and turns the camera onto it, fitted with some room; neither: all of them. The parts in no shown contact are Glass.
 
 | Parameter | Type | |
 |---|---|---|
