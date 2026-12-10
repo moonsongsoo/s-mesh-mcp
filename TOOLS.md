@@ -1,6 +1,6 @@
 # S-Mesh MCP tools
 
-Generated from the live server's tool list (2026-12-08, 63 tools). Do not edit by hand.
+Generated from the live server's tool list (2026-12-10, 63 tools). Do not edit by hand.
 
 ## Connection and files
 
@@ -365,7 +365,7 @@ _No parameters._
 
 ### `open_results`
 
-File → Open Results: a view3d.bin (a 3D view file of a run) or a d3plot family (d3plot, d3plot01 …, all given; converted to a view3d.bin on the S-Mesh server, needs a signed-in page: a live target) drawn on the open model, part by part by PID: the deformed shape over time and a contour.
+File → Open Results: a view3d.bin (a 3D view file of a run) or a d3plot family (d3plot, d3plot01 …, all given; converted to a view3d.bin in the page itself, on the machine that has it open: nothing goes to a server) drawn on the open model, part by part by PID: the deformed shape over time and a contour.
 
 | Parameter | Type | |
 |---|---|---|
