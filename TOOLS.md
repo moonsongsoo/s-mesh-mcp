@@ -1,6 +1,6 @@
 # S-Mesh MCP tools
 
-Generated from the live server's tool list (2026-12-11, 66 tools). Do not edit by hand.
+Generated from the live server's tool list (2026-12-11, 67 tools). Do not edit by hand.
 
 ## Connection and files
 
@@ -20,9 +20,21 @@ Which of your open S-Mesh pages the other tools drive: latest (the most recently
 
 ### `screenshot`
 
-A picture (JPEG) of the 3D view on the target page as it is now.
+A picture (JPEG) of the 3D view on the target page as it is now. size: small (800 px wide, the default: quick to send and to read), medium (1200 px) or large (1600 px, for a report); quality 0.3 to 0.95 (default 0.75).
 
-_No parameters._
+| Parameter | Type | |
+|---|---|---|
+| `size` | `small` · `medium` · `large` |  |
+| `quality` | number |  |
+
+### `batch`
+
+Run several tools one after another in one call (fewer round trips): steps [{tool, args}], e.g. color, lines, view, then screenshot. Each step answers in the list (ok, result or error); pictures and files come after it. A failed step stops the rest unless keep_going is true. At most 30 steps; no batch inside a batch.
+
+| Parameter | Type | |
+|---|---|---|
+| `steps` (required) | array of object |  |
+| `keep_going` | boolean |  |
 
 ### `upload_file`
 
