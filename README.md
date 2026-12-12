@@ -38,6 +38,7 @@ and ask, for example: *"Open my seat model from My Files in S-Mesh and show only
 | `target` | which page the other tools drive: `latest` (the default) or a page id |
 | `screenshot` | a picture of the 3D view on that page |
 | `upload_file` | hand a file from your computer to S-Mesh (base64, in pieces for a big one) |
+| `upload_url` | an address for a big file (up to 1 GB): send the file from your computer with `curl -T <file> "<url>"`, its bytes stay out of the conversation |
 | all S-Mesh commands | `open_files`, `parts`, `find_parts`, `color`, `hide`, `show_only`, `view`, `camera`, `section`, `part_card`, `set_ref_card`, `capture`, `save`, `movie`, `my_files` … |
 
 The full list with parameters is [TOOLS.md](TOOLS.md), generated from the server each time S-Mesh is updated.
@@ -45,7 +46,7 @@ The full list with parameters is [TOOLS.md](TOOLS.md), generated from the server
 **Files.** The server cannot read files on your computer by their path. A file parameter takes:
 
 - `"myfiles:<name>"`: a file in your S-Mesh My Files (the same on all your devices), or
-- `"upload:<id>"`: a file sent first with `upload_file` (kept 10 minutes).
+- `"upload:<id>"`: a file sent first with `upload_file`, or with `upload_url` and `curl -T` for a big one (kept 10 minutes; an `upload_url` address takes one file, once).
 
 Files a command writes (`capture`, `save`, `movie`) come back in the answer: pictures as images, other files as base64 resources
 (up to 25 MB; save bigger models to My Files with `save_my_file`).
@@ -61,7 +62,7 @@ See [examples/](examples/): a deck from your computer, parts by thickness, a car
 | `401`, "Needs authentication" | sign in again: run `claude mcp login s-mesh` in a terminal |
 | "No S-Mesh page of yours is open" | open <https://s-mesh.com/home/>, sign in, keep Claude Control on |
 | "… is in the background …" | on a phone or tablet, bring S-Mesh to the front; commands wait about 20 s |
-| "give myfiles:<name> or upload:<id>" | a path on your computer was given: send the file with `upload_file` first |
+| "give myfiles:<name> or upload:<id>" | a path on your computer was given: send the file with `upload_file` (or `upload_url` for a big one) first |
 
 ## Clients without sign-in (OAuth)
 
