@@ -1,6 +1,6 @@
 # S-Mesh MCP tools
 
-Generated from the live server's tool list (2026-12-11, 71 tools). Do not edit by hand.
+Generated from the live server's tool list (2026-12-12, 72 tools). Do not edit by hand.
 
 ## Connection and files
 
@@ -38,7 +38,7 @@ Run several tools one after another in one call (fewer round trips): steps [{too
 
 ### `upload_file`
 
-Hand a file (a k deck, an include, a STEP or a .cae3d) to S-Mesh, base64, in pieces for a big one: the first call (without upload) gives an upload id; send the next pieces with it; end: false on every piece but the last (default true). At most about 40 MB of file per call. Then pass "upload:<id>" as a path to open_files, include_add or open_results. Kept 10 minutes.
+Hand a file (a k deck, an include, a STEP or a .cae3d) to S-Mesh, base64, in pieces for a big one: the first call (without upload) gives an upload id; send the next pieces with it; end: false on every piece but the last (default true). At most about 40 MB of file per call (for a bigger file use upload_url). Then pass "upload:<id>" as a path to open_files, include_add or open_results. Kept 10 minutes.
 
 | Parameter | Type | |
 |---|---|---|
@@ -46,6 +46,14 @@ Hand a file (a k deck, an include, a STEP or a .cae3d) to S-Mesh, base64, in pie
 | `content_base64` (required) | string |  |
 | `upload` | string |  |
 | `end` | boolean |  |
+
+### `upload_url`
+
+For a big file (a large k deck, a view3d.bin or d3plot of a run): an address to send the file to by plain HTTP PUT, so its bytes do not go through the conversation. Send it from the machine that has the file, e.g. curl -T <file> "<url>" (the answer gives the command); the address takes one file, once, within 10 minutes, up to 1 GB. Then pass "upload:<id>" as a path to open_files, include_add or open_results, as with upload_file.
+
+| Parameter | Type | |
+|---|---|---|
+| `name` (required) | string | The file's name (its extension tells S-Mesh what it is) |
 
 ## S-Mesh commands
 
@@ -72,7 +80,7 @@ Add include files the deck names but that were not opened (the dashed icons in t
 
 | Parameter | Type | |
 |---|---|---|
-| `paths` (required) | array of string | Files: `"myfiles:<name>"` (My Files) or `"upload:<id>"` (from `upload_file`) |
+| `paths` (required) | array of string | Files: `"myfiles:<name>"` (My Files) or `"upload:<id>"` (from `upload_file` or `upload_url`) |
 | `id` | integer |  |
 
 ### `part_list`
@@ -411,7 +419,7 @@ File → Open Results: a view3d.bin (a 3D view file of a run) or a d3plot family
 
 | Parameter | Type | |
 |---|---|---|
-| `paths` (required) | array of string | Files: `"myfiles:<name>"` (My Files) or `"upload:<id>"` (from `upload_file`) |
+| `paths` (required) | array of string | Files: `"myfiles:<name>"` (My Files) or `"upload:<id>"` (from `upload_file` or `upload_url`) |
 
 ### `results`
 
@@ -433,7 +441,7 @@ File → Open (or Add to Model with add: true): CAE3D, STEP (.step .stp) or LS-D
 
 | Parameter | Type | |
 |---|---|---|
-| `paths` (required) | array of string | Files: `"myfiles:<name>"` (My Files) or `"upload:<id>"` (from `upload_file`) |
+| `paths` (required) | array of string | Files: `"myfiles:<name>"` (My Files) or `"upload:<id>"` (from `upload_file` or `upload_url`) |
 | `add` | boolean |  |
 | `as_include` | boolean | File → Add to Model as Include: the k deck (with its includes) becomes an include of the open k deck, as Settings → Assembly says (settings assembly_include) |
 | `wait` | boolean | false: answer at once and open in the background (big decks to a tablet take longer than a call may wait); state's opening and the status line show how far it is, the model name when done |
