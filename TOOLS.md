@@ -1,6 +1,6 @@
 # S-Mesh MCP tools
 
-Generated from the live server's tool list (2026-12-13, 82 tools). Do not edit by hand.
+Generated from the live server's tool list (2026-12-13, 83 tools). Do not edit by hand.
 
 ## Connection and files
 
@@ -58,6 +58,12 @@ For a big file (a large k deck, a view3d.bin or d3plot of a run): an address to 
 ## S-Mesh commands
 
 These run on the page chosen with `target` (the most recently active one by default). Parts are named by index, name, a name pattern with `*`, or `pid:<PID>`.
+
+### `beep`
+
+Play a short, simple chime (two quick rising notes) on the user's device, e.g. to tell the user that a longer piece of work is done. Nothing changes on the screen. The browser allows sound only after the user has touched or clicked the page once; until then (or with the device muted) the answer says played: false.
+
+_No parameters._
 
 ### `includes`
 
