@@ -1,6 +1,6 @@
 # S-Mesh MCP tools
 
-Generated from the live server's tool list (2026-12-13, 76 tools). Do not edit by hand.
+Generated from the live server's tool list (2026-12-13, 80 tools). Do not edit by hand.
 
 ## Connection and files
 
@@ -337,6 +337,39 @@ Skills → Measure. kind distance (two points: the distance between their neares
 ### `measure_clear`
 
 Skills → Measure → Clear measurements: the lines, labels and the curve go away.
+
+_No parameters._
+
+### `contact_forces`
+
+Skills → Contact Forces: the contact forces of a run, read from its binout files (binout0000, binout0001 …; the rcforc data written by *DATABASE_RCFORC with BINARY output) in the browser. paths: the binout files (read once; left out: the ones read before). Returns each contact's CID, title, peak force (in the model's force unit) and its time, the largest first. component: resultant (default), x, y or z. cid: also that contact's curve [[t, F], …] (up to 300 points, peaks kept); it shows in a panel on the view and the contact on the model (C mode) when the deck has it.
+
+| Parameter | Type | |
+|---|---|---|
+| `paths` | array of string | Files: `"myfiles:<name>"` (My Files) or `"upload:<id>"` (from `upload_file` or `upload_url`) |
+| `component` | `resultant` · `x` · `y` · `z` |  |
+| `cid` | integer |  |
+
+### `contact_forces_off`
+
+Skills → Contact Forces → Close: the forces read and their curve go away.
+
+_No parameters._
+
+### `deck_check`
+
+Skills → Deck Check: checks the k deck (with its includes, offsets and transforms) before a run, in the browser. Finds: element nodes, *PART cards, SECID / MID cards and include files that are named but missing; node / element numbers and *PART cards used twice; zero-size and inverted elements, solids with a negative Jacobian corner, shells over the limits of aspect ratio, warpage and corner angles (limits standard or strict); contacts whose side names nothing; and each element's critical time step L / c (LS-DYNA's characteristic length; c from the material's RO, E, PR in the main deck's units; no TSSFAC, no mass scaling; rigid and rubber-like materials left out) with the smallest elements and parts. Returns each check (key, severity, count, its worst items: element, part, value, point). show: a check's key to put white dots on its places on the model (again: off); item: [key, n] to select that item's part and turn the view onto it.
+
+| Parameter | Type | |
+|---|---|---|
+| `limits` | `standard` · `strict` |  |
+| `show` | string |  |
+| `item` | array of any |  |
+| `again` | boolean |  |
+
+### `deck_check_clear`
+
+Skills → Deck Check → Clear: its list and white dots go away.
 
 _No parameters._
 
