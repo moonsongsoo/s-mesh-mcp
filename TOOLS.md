@@ -375,7 +375,7 @@ _No parameters._
 
 ### `find_glass`
 
-Skills → Find Glass: finds the glass parts (windshield, side and rear windows, sunroof glass …) among the shown parts, in the browser, from three signs: material (glass values RO about 2.5 t/m³, E about 70 GPa, PR 0.18–0.27 in any usual unit system, or a *MAT_…GLASS keyword), name (glass, windshield, windscreen, backlite …) and shape (a large smooth shell sheet without holes facing mostly one way; laminated glass, sheets lying on each other, counts as one more sign). Two signs: glass; one: maybe. paint (default true): the glass parts are painted Glass (maybe-parts are not). Returns each part found (index, pid, name, glass, signs, why, its material values and sheet). go: n to select the n-th part of the list and fit the view to it. Use this to find glass rather than names or material values alone.
+Skills → Find Glass: finds the glass parts (windshield, side and rear windows, sunroof glass …) among the shown parts, in the browser, from three signs: material (glass values RO about 2.5 t/m³, E about 70 GPa, PR 0.18–0.27 in any usual unit system, or a *MAT_…GLASS keyword), name (glass, windshield, windscreen, backlite …) and shape (a large smooth shell sheet without holes facing mostly one way; laminated glass, sheets lying on each other, counts as one more sign). Two signs: glass; one: maybe. paint (default true): the glass parts are painted Glass (maybe-parts are not); the glass parts are left selected. Returns each part found (index, pid, name, glass, signs, why, its material values and sheet). go: n to select the n-th part of the list and fit the view to it. Use this to find glass rather than names or material values alone.
 
 | Parameter | Type | |
 |---|---|---|
