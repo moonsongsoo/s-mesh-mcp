@@ -1,6 +1,6 @@
 # S-Mesh MCP tools
 
-Generated from the live server's tool list (2026-12-13, 72 tools). Do not edit by hand.
+Generated from the live server's tool list (2026-12-13, 76 tools). Do not edit by hand.
 
 ## Connection and files
 
@@ -307,14 +307,48 @@ Add Tag as the person does it: the next tap on the model puts the user's tag the
 | `on` | boolean |  |
 | `kind` | `node` · `element` · `part` |  |
 
+### `compare_results`
+
+Skills → Compare Runs: a second run's results (view3d.bin or a d3plot family) on the results open now (open_results first), at the nearest state in time. overlay (default true): the second run's parts drawn over the model in see-through orange. difference (default true): the contour 'Difference to <run>' (mm) = how far each node is from the same node of the other run (nodes that start at the same place; parts that differ show silver). paths left out: only change overlay / difference of the comparison open now. Returns the nodes matched and the largest difference with its state and time.
+
+| Parameter | Type | |
+|---|---|---|
+| `paths` | array of string | Files: `"myfiles:<name>"` (My Files) or `"upload:<id>"` (from `upload_file` or `upload_url`) |
+| `overlay` | boolean |  |
+| `difference` | boolean |  |
+
+### `compare_off`
+
+Skills → Compare Runs → Stop comparing: the second run's overlay and its difference contour go away.
+
+_No parameters._
+
+### `measure`
+
+Skills → Measure. kind distance (two points: the distance between their nearest shown nodes, a yellow line with its label) or point (one point: displacement, velocity or acceleration of its nearest node over time; quantity u, v or a; relative to the reference point when one is set). points: model points [[x,y,z], …] (as drawn), or pick true: the person taps them. With results open (2 states or more) the nodes follow the results and the answer has the curve over time [[t, value], …] with its max and min; the curve shows in a panel on the view. Without arguments: the measurements so far.
+
+| Parameter | Type | |
+|---|---|---|
+| `kind` | `distance` · `point` |  |
+| `points` | array of array of number |  |
+| `quantity` | `u` · `v` · `a` |  |
+| `pick` | boolean |  |
+
+### `measure_clear`
+
+Skills → Measure → Clear measurements: the lines, labels and the curve go away.
+
+_No parameters._
+
 ### `penetration_check`
 
-Skills → Penetration Check: on this device, between the shown parts (with parts selected: a pair needs a selected one) — surfaces that cut through each other (kind cut; depth: how far the piercing element's corners reach past the other's face) and nodes closer to another part than the half shell thicknesses (kind thickness, as LS-DYNA's initial penetration; solids 0). between_files (default when the deck has include files): only pairs from different include files (a dummy and a seat, not the parts inside one dummy); thickness (default true). Then the parts that penetrate are red, the other shown parts glass, and a white dot sits on each node where it penetrates (the crossing elements' nodes, the nodes too close), seen through the parts (penetration_restore puts the colours back and takes the dots away). Returns the pairs, deepest first (at most `limit`, default 100).
+Skills → Penetration Check: on this device, between the shown parts (with parts selected: a pair needs a selected one) — surfaces that cut through each other (kind cut; depth: how far the piercing element's corners reach past the other's face) and nodes closer to another part than the half shell thicknesses (kind thickness, as LS-DYNA's initial penetration; solids 0). between_files (default when the deck has include files): only pairs from different include files (a dummy and a seat, not the parts inside one dummy); thickness (default true). Then the parts that penetrate are red, the other shown parts glass, and a white dot sits on each node where it penetrates (the crossing elements' nodes, the nodes too close), seen through the parts (penetration_restore puts the colours back and takes the dots away). Returns the pairs, deepest first (at most `limit`, default 100). With results open (2 states or more) it checks the deformed shape: states all (default) goes through every state and gives each pair its deepest state and time (deepest_time) and the first time it penetrates (first_time); the white dots follow the shown state; states now checks the shown state only. thickness is off by default on result states (parts in contact sit about a thickness apart).
 
 | Parameter | Type | |
 |---|---|---|
 | `between_files` | boolean |  |
 | `thickness` | boolean |  |
+| `states` | `all` · `now` |  |
 | `limit` | integer |  |
 
 ### `penetration_look`
