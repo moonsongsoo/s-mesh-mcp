@@ -492,7 +492,7 @@ Capture the view as the Capture button: a PNG at 2× the view's resolution with 
 
 ### `state`
 
-What is open and how it looks: model name, sources, parts / shown / selected counts, unsaved changes, the look, the lines, the camera, the settings, the status line.
+What is open and how it looks: model name, sources, parts / shown / selected counts, unsaved changes, the look, the lines, the camera, the settings, the status line; spot_welds: the spot weld beam parts drawn as cylinders (parts, beams, diameters from *SECTION_BEAM TS1).
 
 _No parameters._
 
