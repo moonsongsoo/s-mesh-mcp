@@ -343,7 +343,7 @@ The section view: a plane square to the x, y or z axis cuts the model (the Secti
 
 ### `movie`
 
-Make a movie (MP4, 1920×1080, the Movie button beside Capture): with results of two states or more open, every state as the view shows it (about 5 s, or seconds); otherwise (or kind light) the view stays and the light sweeps from the screen's upper left to its upper right, the highlights moving over the model (4 s, or seconds); kind turn: one turn round the model about the vertical axis. Saved to path.
+Make a movie (MP4, 1920×1080, the Movie button beside Capture): with results of two states or more open, every state as the view shows it (about 5 s, or seconds); otherwise (or kind light) the view stays and the light sweeps from the screen's upper right to its upper left, the highlights moving over the model (4 s, or seconds); kind turn: one turn round the model about the vertical axis. Saved to path.
 
 | Parameter | Type | |
 |---|---|---|
