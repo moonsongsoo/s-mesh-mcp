@@ -1,6 +1,6 @@
 # S-Mesh MCP tools
 
-Generated from the live server's tool list (2026-12-16, 86 tools). Do not edit by hand.
+Generated from the live server's tool list (2026-12-16, 87 tools). Do not edit by hand.
 
 ## Connection and files
 
@@ -220,6 +220,15 @@ Give a plain colour ball (white, grey, black, red, blue, yellow) a colour of its
 | `ball` | `white` · `grey` · `black` · `red` · `blue` · `yellow` |  |
 | `color` | string |  |
 | `reset` | boolean |  |
+
+### `geometry`
+
+The parts' geometry (their surfaces) shown or hidden, their lines staying, as the geometry button left of the line buttons. on omitted: toggle. Without parts: the selected (shown) parts, or all parts (the view's setting).
+
+| Parameter | Type | |
+|---|---|---|
+| `on` | boolean |  |
+| `parts` | array of integer or string | Parts: list indexes (from the parts command), exact names, name patterns with * (any case), "pid:<PID>", a PID range "pid:<from>-<to>" or the parts of include files "file:<file name pattern>" (e.g. "file:dummy_*.k"; the parts of the files it includes too). Names that match nothing are left out and listed as unmatched; nothing matching at all is an error. |
 
 ### `lines`
 
