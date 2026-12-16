@@ -1,6 +1,6 @@
 # S-Mesh MCP tools
 
-Generated from the live server's tool list (2026-12-13, 83 tools). Do not edit by hand.
+Generated from the live server's tool list (2026-12-16, 84 tools). Do not edit by hand.
 
 ## Connection and files
 
@@ -135,6 +135,14 @@ _No parameters._
 ### `hide`
 
 Hide parts (as the eye in the part list: the selection stays). Undo with undo_hidden.
+
+| Parameter | Type | |
+|---|---|---|
+| `parts` (required) | array of integer or string | Parts: list indexes (from the parts command), exact names, name patterns with * (any case), "pid:<PID>", a PID range "pid:<from>-<to>" or the parts of include files "file:<file name pattern>" (e.g. "file:dummy_*.k"; the parts of the files it includes too). Names that match nothing are left out and listed as unmatched; nothing matching at all is an error. |
+
+### `delete_parts`
+
+Delete parts from the model, as the context menu's Delete Parts (cannot be undone: ask the user first). In a k deck their *PART cards, their elements and the nodes only they used (and that no other card names) are taken out of the k files and the deck is read again; *MAT / *SECTION cards stay. STEP parts leave the part list. Save (or Save to My Files) keeps the change.
 
 | Parameter | Type | |
 |---|---|---|
