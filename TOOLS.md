@@ -1,6 +1,6 @@
 # S-Mesh MCP tools
 
-Generated from the live server's tool list (2026-12-17, 87 tools). Do not edit by hand.
+Generated from the live server's tool list (2026-12-17, 89 tools). Do not edit by hand.
 
 ## Connection and files
 
@@ -64,6 +64,20 @@ These run on the page chosen with `target` (the most recently active one by defa
 Play a short, simple chime (two quick rising notes) on the user's device, e.g. to tell the user that a longer piece of work is done. Nothing changes on the screen. The browser allows sound only after the user has touched or clicked the page once; until then (or with the device muted) the answer says played: false.
 
 _No parameters._
+
+### `mid_surface`
+
+Edit → Mid Surface: the mid surface of each selected thin solid (a STEP part whose faces close), made on this device: the faces a thickness apart are paired, one side of each pair moved half the thickness into the solid. Adds '<part> mid surface' (a surface) after it and hides the solid; Edit → Undo (undo) takes it back. parts: the solids (default: the selected parts).
+
+_No parameters._
+
+### `create_elements`
+
+Edit → Create Elements…: shell elements on each selected surface (a STEP part whose faces do not close, or a mid surface) for the element size in mm, made on this device by the line rules: lines on the surface first (flanges 3 layers or more, holes offset size and 2 x size, bends like contour lines), temporary nodes on them square to their neighbours, then elements keeping those nodes. The elements go into the model's k deck ('<part> mesh <size> mm', a new deck if none) with the lines and temporary nodes as hidden beam parts; Edit → Undo (undo) takes them back. size: mm (ask the user; it changes from mesh to mesh). parts: the surfaces (default: the selected parts).
+
+| Parameter | Type | |
+|---|---|---|
+| `size` (required) | number | element size, mm |
 
 ### `includes`
 
