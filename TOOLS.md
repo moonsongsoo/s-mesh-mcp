@@ -1,6 +1,6 @@
 # S-Mesh MCP tools
 
-Generated from the live server's tool list (2026-12-17, 89 tools). Do not edit by hand.
+Generated from the live server's tool list (2026-12-17, 90 tools). Do not edit by hand.
 
 ## Connection and files
 
@@ -70,6 +70,14 @@ _No parameters._
 Edit → Mid Surface: the mid surface of each selected thin solid (a STEP part whose faces close), made on this device: the faces a thickness apart are paired, one side of each pair moved half the thickness into the solid. Adds '<part> mid surface' (a surface) after it and hides the solid; Edit → Undo (undo) takes it back. parts: the solids (default: the selected parts).
 
 _No parameters._
+
+### `smooth_more`
+
+Smooth More (the window after Create Elements): more smoothing passes on the last mesh made (rule 9: free nodes moved within the surface while the sides and the shapes improve; border, flange, hole and bend lines stay). Gives the quality before and after; show the result and ask the user whether to smooth again. Edit → Undo (undo) takes it back. passes: at most this many (40).
+
+| Parameter | Type | |
+|---|---|---|
+| `passes` | integer | at most this many passes (default 40) |
 
 ### `create_elements`
 
