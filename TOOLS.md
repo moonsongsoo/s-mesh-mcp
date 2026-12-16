@@ -1,6 +1,6 @@
 # S-Mesh MCP tools
 
-Generated from the live server's tool list (2026-12-16, 84 tools). Do not edit by hand.
+Generated from the live server's tool list (2026-12-16, 85 tools). Do not edit by hand.
 
 ## Connection and files
 
@@ -142,11 +142,19 @@ Hide parts (as the eye in the part list: the selection stays). Undo with undo_hi
 
 ### `delete_parts`
 
-Delete parts from the model, as the context menu's Delete Parts (cannot be undone: ask the user first). In a k deck their *PART cards, their elements and the nodes only they used (and that no other card names) are taken out of the k files and the deck is read again; *MAT / *SECTION cards stay. STEP parts leave the part list. Save (or Save to My Files) keeps the change.
+Delete parts from the model, as the context menu's Delete Parts (cannot be undone: ask the user first). In a k deck their *PART cards and elements are taken out of the k files with what hangs on them: the *MAT and *SECTION cards only they used, the spot weld beams (ELFORM 9 / *MAT_SPOTWELD) with an end on them (a weld part left empty goes too), *CONSTRAINED_SPOTWELD on their nodes, the nodes only they used (unless another card such as a constraint or a load names one); *SET_PART / _NODE / _SHELL / _SOLID / _BEAM / _SEGMENT lose those items. The deck is read again and a window on the page lists what else was deleted and which sets were updated (the answer gives the same). STEP parts leave the part list. Save (or Save to My Files) keeps the change.
 
 | Parameter | Type | |
 |---|---|---|
 | `parts` (required) | array of integer or string | Parts: list indexes (from the parts command), exact names, name patterns with * (any case), "pid:<PID>", a PID range "pid:<from>-<to>" or the parts of include files "file:<file name pattern>" (e.g. "file:dummy_*.k"; the parts of the files it includes too). Names that match nothing are left out and listed as unmatched; nothing matching at all is an error. |
+
+### `delete_report`
+
+Close (show: false) or show again the window Delete Parts opened (what else was deleted, which sets were updated).
+
+| Parameter | Type | |
+|---|---|---|
+| `show` | boolean |  |
 
 ### `show`
 
