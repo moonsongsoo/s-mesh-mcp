@@ -1,6 +1,6 @@
 # S-Mesh MCP tools
 
-Generated from the live server's tool list (2026-12-16, 87 tools). Do not edit by hand.
+Generated from the live server's tool list (2026-12-17, 87 tools). Do not edit by hand.
 
 ## Connection and files
 
@@ -270,7 +270,7 @@ Delete a view preset (the − at the left of a tapped number); the ones above it
 
 ### `settings`
 
-File → Settings → Visualization: gloss 0 (matte) … 50 (default) … 100 (glossy), glass_transparency 20 … 95 % (how see-through the Glass parts are, default 68), section_hidden_transparency 20 … 100 % (the half a section does not show, drawn as glass; default 90, 100 = not drawn), perspective 10 … 75 (the field of view in degrees: how strong the perspective is, default 35; the model keeps its size on screen), turn_about model (the shown parts' centre, default) or view (the view's centre), palette standard (the standard part colours) or vivid, mesh_line_color auto or #rrggbb (the mesh lines' colour; auto: dark on a light background, light on a dark one), mesh_line_width 1 … 4 px (default 1), result_only_parts (Settings → Post processing: the parts the results have and the model does not, a dummy, a barrier …) hide / glass (default: always Glass) / part (like the model's parts: contour, part colours), language system (the device's, default) / en / ko / ja / zh / de / fr / es. Kept for the account (every model, every device). Give only what changes; the current values come back.
+File → Settings → Visualization: gloss 0 (matte) … 50 (default) … 100 (glossy), glass_transparency 20 … 95 % (how see-through the Glass parts are, default 68), section_hidden_transparency 20 … 100 % (the half a section does not show, drawn as glass; default 90, 100 = not drawn), perspective 10 … 75 (the field of view in degrees: how strong the perspective is, default 35; the model keeps its size on screen), turn_about model (the shown parts' centre, default) or view (the view's centre), palette standard (the standard part colours) or vivid, mesh_line_color auto or #rrggbb (the mesh lines' colour; auto: dark on a light background, light on a dark one), mesh_line_width 1 … 4 px (default 1), result_only_parts (Settings → Post processing: the parts the results have and the model does not, a dummy, a barrier …) hide / glass (default: always Glass) / part (like the model's parts: contour, part colours), step_quality normal (default) / fine (a STEP's surfaces cut into about ten times the triangles: smoother, slower to open; an open STEP-only model is read again), language system (the device's, default) / en / ko / ja / zh / de / fr / es. Kept for the account (every model, every device). Give only what changes; the current values come back.
 
 | Parameter | Type | |
 |---|---|---|
@@ -284,6 +284,7 @@ File → Settings → Visualization: gloss 0 (matte) … 50 (default) … 100 (g
 | `mesh_line_width` | number |  |
 | `language` | `system` · `en` · `ko` · `ja` · `zh` · `de` · `fr` · `es` |  |
 | `result_only_parts` | `hide` · `glass` · `part` |  |
+| `step_quality` | `normal` · `fine` |  |
 | `assembly_include` | `main` · `sub` | Settings → Assembly: a k deck added as an include (File → Add to Model as Include, open_files as_include) goes into a new main deck (main, default) or into the open deck (sub) |
 
 ### `tags`
