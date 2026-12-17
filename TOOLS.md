@@ -1,6 +1,6 @@
 # S-Mesh MCP tools
 
-Generated from the live server's tool list (2026-12-18, 105 tools). Do not edit by hand.
+Generated from the live server's tool list (2026-12-18, 106 tools). Do not edit by hand.
 
 ## Connection and files
 
@@ -250,6 +250,14 @@ Give a plain colour ball (white, grey, black, red, blue, yellow) a colour of its
 | `ball` | `white` · `grey` · `black` · `red` · `blue` · `yellow` |  |
 | `color` | string |  |
 | `reset` | boolean |  |
+
+### `symmetry`
+
+View → Symmetry Copies (on by default): the rest of a symmetric model drawn as glass, the images of the model by the deck's symmetry planes (node sets held by *BOUNDARY_SPC_SET or _NODE in one translation only, the nodes in a plane square to it, the whole model on one side; one plane: a mirror copy, two planes at 360/N degrees: N − 1 copies). With results the copies move with them and show the contour, see-through. The turn's centre and Fit take the copies in; they are never picked. on omitted: only tells.
+
+| Parameter | Type | |
+|---|---|---|
+| `on` | boolean |  |
 
 ### `geometry`
 
