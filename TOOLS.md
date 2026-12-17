@@ -566,7 +566,7 @@ _No parameters._
 
 ### `result_values`
 
-The post window's Element / Node button (Element for element fields such as stress and strain, Node for node fields such as displacement): on: true turns it on (later taps on the model tag values), on: false turns it off and takes all the value tags away. points: [[x, y, z], …] model points: a value tag at the nearest element (its face nearest the point) or node of a shown part with results, as a tap would. Returns the tags: kind, part, the deck's element or node number (k decks), the point now, and the shown field's value at the shown state (an element's value is the mean of its nodes' values in the results file).
+The post window's Element / Node button (Element for element fields such as stress and strain, Node for node fields such as displacement): on: true turns it on (later taps on the model tag values), on: false turns it off and takes all the value tags away. points: [[x, y, z], …] model points: a value tag at the nearest element (its face nearest the point) or node of a shown part with results, as a tap would. Returns the tags: kind, part, the deck's element or node number (k decks), the point now, and the shown field's value at the shown state (an element's value is the mean of its nodes' values in the results file). Element tags show with element fields and node tags with node fields; the other kind's tags are kept (kept_other_kind) and show again when such a field is picked.
 
 | Parameter | Type | |
 |---|---|---|
