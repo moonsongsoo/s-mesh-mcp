@@ -253,7 +253,7 @@ Give a plain colour ball (white, grey, black, red, blue, yellow) a colour of its
 
 ### `geometry`
 
-The parts' geometry (their surfaces) shown or hidden, their lines staying, as the geometry button left of the line buttons. on omitted: toggle. Without parts: the selected (shown) parts, or all parts (the view's setting).
+The STEP geometry (the surfaces read from STEP files, not finite elements) shown or hidden, as the geometry button left of the line buttons; element parts are not touched. on omitted: toggle. Without parts: the selected (shown) geometry parts, or all of them (the view's setting). Refused when the model has no geometry.
 
 | Parameter | Type | |
 |---|---|---|
