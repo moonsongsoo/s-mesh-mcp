@@ -1,6 +1,6 @@
 # S-Mesh MCP tools
 
-Generated from the live server's tool list (2026-12-17, 92 tools). Do not edit by hand.
+Generated from the live server's tool list (2026-12-17, 95 tools). Do not edit by hand.
 
 ## Connection and files
 
@@ -649,6 +649,33 @@ Delete a file from My Files (cannot be undone: ask the user first).
 |---|---|---|
 | `name` (required) | string |  |
 
+### `control_cards`
+
+The control cards of the k deck (the part list's CONTROL list, button K): every keyword block but *NODE, *ELEMENT_, *PART, *CONTACT_, *SET_, *MAT_, *SECTION_ and *INCLUDE, as index, keyword, file, line (1-based) and its first data line. keyword: only those whose keyword contains it (e.g. CONTROL_, DATABASE, CURVE).
+
+| Parameter | Type | |
+|---|---|---|
+| `keyword` | string |  |
+| `limit` | integer |  |
+
+### `control_card`
+
+Open a control card (by its index from control_cards) in the card window, as a 0.5 s press on its row does; returns its keyword, '$' lines and fields (named by the '$#' line above a card, else F1 …).
+
+| Parameter | Type | |
+|---|---|---|
+| `index` (required) | integer |  |
+
+### `set_control_card`
+
+Change values of a control card (index from control_cards), written into the model's k file. values: by field name (the first field of that name); or changes: [{ line, field, value }] with line the index in control_card's lines (0 = the keyword line) and field the column (0-based).
+
+| Parameter | Type | |
+|---|---|---|
+| `index` (required) | integer |  |
+| `values` | object |  |
+| `changes` | array of object |  |
+
 ### `contacts`
 
 The contacts of the k deck (the part list's C mode): index, CID, title, keyword, kind (self: a single-surface contact, drawn yellow; surf: surface to surface, each side red on its normal's + side and blue on its − side; nodes: nodes to a surface, the nodes white balls), each side (parts, segments or nodes, how many) and which one is shown (null: all).
@@ -726,7 +753,7 @@ What the part list lists (the pull-down left of Select All): part (default), mat
 
 | Parameter | Type | |
 |---|---|---|
-| `mode` (required) | `part` · `mat` · `section` · `contact` |  |
+| `mode` (required) | `part` · `mat` · `section` · `contact` · `control` |  |
 
 ### `refs`
 
