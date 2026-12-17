@@ -1,6 +1,6 @@
 # S-Mesh MCP tools
 
-Generated from the live server's tool list (2026-12-17, 91 tools). Do not edit by hand.
+Generated from the live server's tool list (2026-12-17, 92 tools). Do not edit by hand.
 
 ## Connection and files
 
@@ -710,6 +710,15 @@ Change values of a part's *PART card (TITLE, SECID, MID, EOSID, HGID, GRAV, ADPO
 |---|---|---|
 | `part` (required) | integer or string |  |
 | `values` (required) | object |  |
+
+### `part_ref_card`
+
+Open a part's *PART card and, above it, the *SECTION or *MAT card its SECID / MID points to (a tap on that field in the card window). Returns that card's keyword and fields; change it with set_ref_card.
+
+| Parameter | Type | |
+|---|---|---|
+| `part` (required) | integer or string |  |
+| `kind` (required) | `MAT` · `SECTION` |  |
 
 ### `list_mode`
 
