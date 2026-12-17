@@ -1,6 +1,6 @@
 # S-Mesh MCP tools
 
-Generated from the live server's tool list (2026-12-17, 90 tools). Do not edit by hand.
+Generated from the live server's tool list (2026-12-17, 91 tools). Do not edit by hand.
 
 ## Connection and files
 
@@ -64,6 +64,14 @@ These run on the page chosen with `target` (the most recently active one by defa
 Play a short, simple chime (two quick rising notes) on the user's device, e.g. to tell the user that a longer piece of work is done. Nothing changes on the screen. The browser allows sound only after the user has touched or clicked the page once; until then (or with the device muted) the answer says played: false.
 
 _No parameters._
+
+### `remesh`
+
+Edit → Remesh…: the selected shell parts' meshes made again at about this size keeping their flow (rings round holes, rows along flanges and bends), on this device: triangle pairs made quads where good, every side cut into the same number of parts (round(median side / size)), triangles split round one small inner triangle (no two triangles share a side or a node), then smoothing on the surface away from borders, holes and bends. Each result is a new part '<part> remesh <size> mm' in its own k file included in the deck; the original stays, hidden. The smoothing window follows (smooth_more); Edit → Undo (undo) takes it back. parts: the shell parts (default: the selected parts).
+
+| Parameter | Type | |
+|---|---|---|
+| `size` (required) | number | element size, mm |
 
 ### `mid_surface`
 
