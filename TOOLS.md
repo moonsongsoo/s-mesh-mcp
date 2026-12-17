@@ -1,6 +1,6 @@
 # S-Mesh MCP tools
 
-Generated from the live server's tool list (2026-12-17, 105 tools). Do not edit by hand.
+Generated from the live server's tool list (2026-12-18, 105 tools). Do not edit by hand.
 
 ## Connection and files
 
@@ -782,13 +782,14 @@ The special elements of the k deck (the MISC list's element rows): index, letter
 
 ### `show_misc`
 
-Select special elements, as a tap on their rows in the MISC list or on their letters on the model (switches the part list to it; while it is shown every special element shows on the model as its letter M, D, S or I, once some are selected only those, ringed white, their rows selected): elements (indexes from misc_elements), letter (all of that letter) or keyword (all of that keyword); on false unselects them; clear unselects all first. The view turns to the last one selected.
+Select special elements, as a tap on their rows in the MISC list or on their letters on the model (switches the part list to it; while it is shown every special element shows on the model as its letter M, D, S or I, once some are selected only those, ringed white, their rows selected): elements (indexes from misc_elements), letter (all of that letter) or keyword (all of that keyword); groups: keywords of special element groups selected as a tap on their group row (only their letters show, with the elements selected; nothing selected: all); on false unselects them; clear unselects all elements and groups first. The view turns to the last element selected.
 
 | Parameter | Type | |
 |---|---|---|
 | `elements` | array of integer |  |
 | `letter` | `M` · `D` · `S` · `I` |  |
 | `keyword` | string |  |
+| `groups` | array of string |  |
 | `on` | boolean |  |
 | `clear` | boolean |  |
 
