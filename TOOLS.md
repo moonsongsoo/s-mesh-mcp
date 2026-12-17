@@ -1,6 +1,6 @@
 # S-Mesh MCP tools
 
-Generated from the live server's tool list (2026-12-17, 100 tools). Do not edit by hand.
+Generated from the live server's tool list (2026-12-17, 105 tools). Do not edit by hand.
 
 ## Connection and files
 
@@ -761,6 +761,56 @@ Change values of a set's card, written into the model's k file (the sets are rea
 | `values` | object |  |
 | `changes` | array of object |  |
 
+### `misc_cards`
+
+The MISC list of the part list (menu MISCELLANY, button X): every keyword block no other list shows (the special elements *ELEMENT_MASS / _DISCRETE / _INERTIA / _SEATBELT_…, *MAT_ADD_ / *MAT_THERMAL_, other *PART_, *NODE_, *SET_, *CONTACT_ and *ELEMENT_ keywords, *KEYWORD, *COMMENT …) as index, keyword, file, line (1-based) and its first data line. keyword: only those whose keyword contains it.
+
+| Parameter | Type | |
+|---|---|---|
+| `keyword` | string |  |
+| `limit` | integer |  |
+
+### `misc_elements`
+
+The special elements of the k deck (the MISC list's element rows): index, letter (M mass, D discrete, S seat belt accelerometer / retractor / slip ring / sensor / pretensioner, I inertia), keyword, id, nodes, PID, file, line, where its letter goes (at; null: no node of its own), marked or not. letter or keyword: only those.
+
+| Parameter | Type | |
+|---|---|---|
+| `letter` | `M` · `D` · `S` · `I` |  |
+| `keyword` | string |  |
+| `limit` | integer |  |
+
+### `show_misc`
+
+Mark special elements on the model with their letter (M, D, S, I), as a tap on their rows in the MISC list (switches the part list to it): elements (indexes from misc_elements), letter (all of that letter) or keyword (all of that keyword); on false takes them off; clear takes every letter off. The view turns to the last one marked.
+
+| Parameter | Type | |
+|---|---|---|
+| `elements` | array of integer |  |
+| `letter` | `M` · `D` · `S` · `I` |  |
+| `keyword` | string |  |
+| `on` | boolean |  |
+| `clear` | boolean |  |
+
+### `misc_card`
+
+Open a card of the MISC list in the card window (index from misc_cards; or element: an index from misc_elements opens its block), as a 0.5 s press on its row; returns its keyword, '$' lines and fields (named by the '$#' line or the manual).
+
+| Parameter | Type | |
+|---|---|---|
+| `index` | integer |  |
+| `element` | integer |  |
+
+### `set_misc_card`
+
+Change values of a MISC list card (index from misc_cards), written into the model's k file. values: by field name (the first field of that name); or changes: [{ line, field, value }] with line the index in misc_card's lines (0 = the keyword line) and field the column (0-based).
+
+| Parameter | Type | |
+|---|---|---|
+| `index` (required) | integer |  |
+| `values` | object |  |
+| `changes` | array of object |  |
+
 ### `select_color`
 
 Select the parts of one colour, hidden ones too (the button beside Select All / Unselect All: a ball for each colour the parts have now). Without color: the colours in use (hex, steel, glass, how many parts, how many hidden), the most used first. color: #rrggbb (as drawn; add steel or glass when it is one), or the number of the colour in that list (1 = the most used). mode set (default) or add.
@@ -804,7 +854,7 @@ What the part list lists (the pull-down left of Select All): part (default), mat
 
 | Parameter | Type | |
 |---|---|---|
-| `mode` (required) | `part` · `mat` · `section` · `contact` · `control` · `set` |  |
+| `mode` (required) | `part` · `mat` · `section` · `contact` · `control` · `set` · `misc` |  |
 
 ### `refs`
 
