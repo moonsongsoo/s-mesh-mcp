@@ -772,7 +772,7 @@ The MISC list of the part list (menu MISCELLANY, button X): every keyword block 
 
 ### `misc_elements`
 
-The special elements of the k deck (the MISC list's element rows): index, letter (M mass, D discrete, S seat belt accelerometer / retractor / slip ring / sensor / pretensioner, I inertia), keyword, id, nodes, PID, file, line, where its letter goes (at; null: no node of its own), marked or not. letter or keyword: only those.
+The special elements of the k deck (the MISC list's element rows): index, letter (M mass, D discrete, S seat belt accelerometer / retractor / slip ring / sensor / pretensioner, I inertia), keyword, id, nodes, PID, file, line, where its letter goes (at; null: no node of its own, not shown), selected or not. letter or keyword: only those.
 
 | Parameter | Type | |
 |---|---|---|
@@ -782,7 +782,7 @@ The special elements of the k deck (the MISC list's element rows): index, letter
 
 ### `show_misc`
 
-Mark special elements on the model with their letter (M, D, S, I), as a tap on their rows in the MISC list (switches the part list to it): elements (indexes from misc_elements), letter (all of that letter) or keyword (all of that keyword); on false takes them off; clear takes every letter off. The view turns to the last one marked.
+Select special elements, as a tap on their rows in the MISC list or on their letters on the model (switches the part list to it; while it is shown every special element shows on the model as its letter M, D, S or I, the selected ones ringed white and their rows selected): elements (indexes from misc_elements), letter (all of that letter) or keyword (all of that keyword); on false unselects them; clear unselects all first. The view turns to the last one selected.
 
 | Parameter | Type | |
 |---|---|---|
