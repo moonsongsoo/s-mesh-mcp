@@ -1,6 +1,6 @@
 # S-Mesh MCP tools
 
-Generated from the live server's tool list (2026-12-17, 96 tools). Do not edit by hand.
+Generated from the live server's tool list (2026-12-17, 100 tools). Do not edit by hand.
 
 ## Connection and files
 
@@ -719,6 +719,48 @@ Change values of a contact's card by field name (e.g. fs, fd, vdc, sfs, sfm, sof
 | `cid` | integer |  |
 | `values` (required) | object |  |
 
+### `sets`
+
+The sets of the k deck (the part list's SET list, button T): every *SET_ block (PART, NODE, SEGMENT, SHELL, SOLID, BEAM, DISCRETE; _LIST, _ADD, _LIST_GENERATE and _GENERAL resolved) as index, type, sid, title, keyword, file, line, how many items, whether it can be drawn, and for part sets their PIDs. type: only that kind (part, node, …); sid: only that number.
+
+| Parameter | Type | |
+|---|---|---|
+| `type` | string |  |
+| `sid` | integer |  |
+| `limit` | integer |  |
+
+### `show_set`
+
+Show a set on the model (switches the part list to SET): index (from sets) or type and sid. The set's parts are drawn yellow, its nodes as orange balls, its segments and elements as yellow faces; the other parts are Glass; the camera turns onto it. Neither index nor sid: none shown.
+
+| Parameter | Type | |
+|---|---|---|
+| `index` | integer |  |
+| `type` | string |  |
+| `sid` | integer |  |
+
+### `set_card`
+
+The card of a set (*SET_…) as in its k file, as a 0.5 s press on its row in the SET list: keyword, '$' lines and fields (named by the '$#' line or the manual: SID DA1 … SOLVER, then NID1 … / PID1 … / EID1 … / N1 N2 N3 N4 … / OPTION E1 …); also opens the card window (up to 300 data lines). index or type and sid.
+
+| Parameter | Type | |
+|---|---|---|
+| `index` | integer |  |
+| `type` | string |  |
+| `sid` | integer |  |
+
+### `set_set_card`
+
+Change values of a set's card, written into the model's k file (the sets are read again). values: by field name (the first field of that name, e.g. sid, da1, solver, title); or changes: [{ line, field, value }] with line the index in set_card's lines (0 = the keyword line) and field the column (0-based). index or type and sid picks the set.
+
+| Parameter | Type | |
+|---|---|---|
+| `index` | integer |  |
+| `type` | string |  |
+| `sid` | integer |  |
+| `values` | object |  |
+| `changes` | array of object |  |
+
 ### `select_color`
 
 Select the parts of one colour, hidden ones too (the button beside Select All / Unselect All: a ball for each colour the parts have now). Without color: the colours in use (hex, steel, glass, how many parts, how many hidden), the most used first. color: #rrggbb (as drawn; add steel or glass when it is one), or the number of the colour in that list (1 = the most used). mode set (default) or add.
@@ -762,7 +804,7 @@ What the part list lists (the pull-down left of Select All): part (default), mat
 
 | Parameter | Type | |
 |---|---|---|
-| `mode` (required) | `part` · `mat` · `section` · `contact` · `control` |  |
+| `mode` (required) | `part` · `mat` · `section` · `contact` · `control` · `set` |  |
 
 ### `refs`
 
