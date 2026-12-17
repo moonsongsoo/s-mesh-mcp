@@ -1,6 +1,6 @@
 # S-Mesh MCP tools
 
-Generated from the live server's tool list (2026-12-17, 95 tools). Do not edit by hand.
+Generated from the live server's tool list (2026-12-17, 96 tools). Do not edit by hand.
 
 ## Connection and files
 
@@ -563,6 +563,15 @@ _No parameters._
 File → New: close the model (unsaved changes are dropped).
 
 _No parameters._
+
+### `result_values`
+
+The post window's Element / Node button (Element for element fields such as stress and strain, Node for node fields such as displacement): on: true turns it on (later taps on the model tag values), on: false turns it off and takes all the value tags away. points: [[x, y, z], …] model points: a value tag at the nearest element (its face nearest the point) or node of a shown part with results, as a tap would. Returns the tags: kind, part, the deck's element or node number (k decks), the point now, and the shown field's value at the shown state (an element's value is the mean of its nodes' values in the results file).
+
+| Parameter | Type | |
+|---|---|---|
+| `on` | boolean |  |
+| `points` | array of array of number |  |
 
 ### `open_results`
 
