@@ -554,7 +554,7 @@ Capture the view as the Capture button: a PNG at 2× the view's resolution with 
 
 ### `state`
 
-What is open and how it looks: model name, sources, parts / shown / selected counts, unsaved changes, the look, the lines, the camera, the settings, the status line; spot_welds: the spot weld beam parts drawn as cylinders (parts, beams, diameters from *SECTION_BEAM TS1).
+What is open and how it looks (perf: frame times while the view moved, page stalls in the last 2 minutes, JS heap where the browser tells it): model name, sources, parts / shown / selected counts, unsaved changes, the look, the lines, the camera, the settings, the status line; spot_welds: the spot weld beam parts drawn as cylinders (parts, beams, diameters from *SECTION_BEAM TS1).
 
 _No parameters._
 
@@ -782,7 +782,7 @@ The special elements of the k deck (the MISC list's element rows): index, letter
 
 ### `show_misc`
 
-Select special elements, as a tap on their rows in the MISC list or on their letters on the model (switches the part list to it; while it is shown every special element shows on the model as its letter M, D, S or I, the selected ones ringed white and their rows selected): elements (indexes from misc_elements), letter (all of that letter) or keyword (all of that keyword); on false unselects them; clear unselects all first. The view turns to the last one selected.
+Select special elements, as a tap on their rows in the MISC list or on their letters on the model (switches the part list to it; while it is shown every special element shows on the model as its letter M, D, S or I, once some are selected only those, ringed white, their rows selected): elements (indexes from misc_elements), letter (all of that letter) or keyword (all of that keyword); on false unselects them; clear unselects all first. The view turns to the last one selected.
 
 | Parameter | Type | |
 |---|---|---|
