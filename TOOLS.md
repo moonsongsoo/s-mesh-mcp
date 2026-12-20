@@ -1,6 +1,6 @@
 # S-Mesh MCP tools
 
-Generated from the live server's tool list (2026-12-20, 106 tools). Do not edit by hand.
+Generated from the live server's tool list (2026-12-20, 111 tools). Do not edit by hand.
 
 ## Connection and files
 
@@ -931,4 +931,39 @@ Change values of a material's or section's card by field name (as in its '$#' li
 | `kind` (required) | `MAT` · `SECTION` |  |
 | `id` (required) | integer or string |  |
 | `values` (required) | object |  |
+
+### `recent_files`
+
+File → Open Recent: this browser's last 10 models opened, newest first: index, name, files, where (device, myfiles, mac with its path), when, parts, and how it opens again (handles: Chrome / Edge keep the files' places; myfiles; pick: the files must be chosen again on the device).
+
+_No parameters._
+
+### `open_recent`
+
+Open recent model index (0 = the newest, as recent_files). My Files ones open from the server; ones with handles open where the browser still allows reading them (else the user opens it on the device: File → Open Recent); the others need the files chosen on the device (for files from the Mac, use open_files with the path).
+
+| Parameter | Type | |
+|---|---|---|
+| `index` (required) | integer |  |
+
+### `shortcuts`
+
+File → Settings → Keyboard shortcuts: a key alone (no ⌘ / Ctrl / Alt / Shift) outside text fields does an action; the key's place counts (F also with the Korean input on). Defaults: F fit, L left view, R right view, B bottom view, P / M / S the part list as PART / MAT / SECTION. set: { key: action or null to remove }, e.g. { "T": "top" } (keys: a letter, a digit, F1 … F12, a punctuation key); reset: true for the defaults. Answers the keys and every action there is.
+
+| Parameter | Type | |
+|---|---|---|
+| `set` | object |  |
+| `reset` | boolean |  |
+
+### `account_tier`
+
+The signed-in account's tier: admin (every feature), beta (beta tester: also Edit → Mid Surface, Create Elements, Remesh), paid or free; and the features this page hides for it.
+
+_No parameters._
+
+### `reload_page`
+
+Reload this S-Mesh page (after a new build is deployed): the open model, its view and the unsaved state come back from this browser as after any reload. Refused while a file is being opened or saved or a mesh is being made; answers first, then reloads.
+
+_No parameters._
 
