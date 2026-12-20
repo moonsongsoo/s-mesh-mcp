@@ -1,6 +1,6 @@
 # S-Mesh MCP tools
 
-Generated from the live server's tool list (2026-12-20, 112 tools). Do not edit by hand.
+Generated from the live server's tool list (2026-12-21, 116 tools). Do not edit by hand.
 
 ## Connection and files
 
@@ -67,7 +67,7 @@ _No parameters._
 
 ### `create_elements_3d`
 
-Edit → Create Elements → 3D…: each selected solid (a STEP part whose faces close) filled with 4-node tetrahedra at the element size, made on this device by Netgen: the solid read again fine from the STEP with its CAD faces, the faces' borders kept as element edges, the size made smaller on fillets and round faces (4 or more elements a quarter turn, holes about 16 round), the surface remeshed, then the volume filled and the elements improved. The result is a part '<part> tetra <size> mm' (*SECTION_SOLID ELFORM 10) in its own k file added to the model's k deck (a new deck if none); the solid is hidden. Gives the counts, volume, sides and the worst shape (1 = regular tetrahedron). Edit → Undo (undo) takes it back. size: mm (ask the user). parts: the solids (default: the selected parts).
+Edit → Create Elements → 3D…: each selected solid (a STEP part whose faces close) filled with 4-node tetrahedra at the element size, made on this device by Netgen: the solid read again fine from the STEP with its CAD faces, the faces' borders kept as element edges, the size made smaller on fillets and round faces (4 or more elements a quarter turn, holes about 16 round), the surface remeshed, then the volume filled and the elements improved; then needles (a side under 0.15 x the tetra's longest and 0.15 x the size) are collapsed into their neighbours, and the mesh is checked: every CAD edge kept as element sides, round faces (at most 30° between neighbouring triangles, 12 or more round a hole; tips apart), continuity (each inner triangle on two tetras, closed boundary, no node twice or unused, all volumes positive, the solid's volume, one piece), given as checks. Fillets and chamfers under the size should be taken out of the STEP first. The result is a part '<part> tetra <size> mm' (*SECTION_SOLID ELFORM 10) in its own k file added to the model's k deck (a new deck if none); the solid is hidden. Gives the counts, volume, sides and the worst shape (1 = regular tetrahedron). Edit → Undo (undo) takes it back. size: mm (ask the user). parts: the solids (default: the selected parts).
 
 | Parameter | Type | |
 |---|---|---|
@@ -736,6 +736,42 @@ Change values of a contact's card by field name (e.g. fs, fd, vdc, sfs, sfm, sof
 | `cid` | integer |  |
 | `values` (required) | object |  |
 
+### `loads_bcs`
+
+The loads and boundary conditions of the k deck (the part list's LOADS & BCs list, button B): every *BOUNDARY_, *LOAD_, *INITIAL_ and *RIGIDWALL_ block as index, keyword, family, file, line, data entries, its first data line and what it acts on (nodes, segments, parts or the whole model, sets resolved). family: only BOUNDARY, LOAD, INITIAL or RIGIDWALL; keyword: only those whose keyword contains it.
+
+| Parameter | Type | |
+|---|---|---|
+| `family` | string |  |
+| `keyword` | string |  |
+| `limit` | integer |  |
+
+### `show_bc`
+
+Show where a load or boundary condition acts (switches the part list to LOADS & BCs): index from loads_bcs. Its nodes are drawn as orange balls, its segments as yellow faces, its parts yellow; the other parts are Glass; the camera turns onto it. No index: none shown. Edit → Undo (undo) shows the one before.
+
+| Parameter | Type | |
+|---|---|---|
+| `index` | integer |  |
+
+### `bc_card`
+
+The card of a load or boundary condition (index from loads_bcs) as in its k file, as a 0.5 s press on its row: keyword, '$' lines and fields; also opens the card window. Change it with set_control_card-style values through set_bc_card.
+
+| Parameter | Type | |
+|---|---|---|
+| `index` (required) | integer |  |
+
+### `set_bc_card`
+
+Change values of a load or boundary condition's card (index from loads_bcs), written into the model's k file (the list is read again). values: by field name (the first field of that name); or changes: [{ line, field, value }] with line the index in bc_card's lines (0 = the keyword line) and field the column (0-based).
+
+| Parameter | Type | |
+|---|---|---|
+| `index` (required) | integer |  |
+| `values` | object |  |
+| `changes` | array of object |  |
+
 ### `sets`
 
 The sets of the k deck (the part list's SET list, button T): every *SET_ block (PART, NODE, SEGMENT, SHELL, SOLID, BEAM, DISCRETE; _LIST, _ADD, _LIST_GENERATE and _GENERAL resolved) as index, type, sid, title, keyword, file, line, how many items, whether it can be drawn, and for part sets their PIDs. type: only that kind (part, node, …); sid: only that number.
@@ -868,11 +904,11 @@ Open a part's *PART card and, above it, the *SECTION or *MAT card its SECID / MI
 
 ### `list_mode`
 
-What the part list lists (the pull-down left of Select All): part (default), mat (materials: their parts' MID) or section (SECID; with thickness).
+What the part list lists (the pull-down left of Select All): part (default), mat (materials: their parts' MID), section (SECID; with thickness), contact, control, set, bc (loads and boundary conditions) or misc.
 
 | Parameter | Type | |
 |---|---|---|
-| `mode` (required) | `part` · `mat` · `section` · `contact` · `control` · `set` · `misc` |  |
+| `mode` (required) | `part` · `mat` · `section` · `contact` · `control` · `set` · `bc` · `misc` |  |
 
 ### `refs`
 
