@@ -46,6 +46,7 @@ Hand a file (a k deck, an include, a STEP or a .cae3d) to S-Mesh, base64, in pie
 | `content_base64` (required) | string |  |
 | `upload` | string |  |
 | `end` | boolean |  |
+| `path` | string | the file's full path on the computer it comes from (shown to the user when they tap the model's name; kept with the upload only) |
 
 ### `upload_url`
 
@@ -53,6 +54,7 @@ For a big file (a large k deck, a view3d.bin or d3plot of a run): an address to 
 
 | Parameter | Type | |
 |---|---|---|
+| `path` | string | the file's full path on the computer it is sent from (shown to the user when they tap the model's name; kept with the upload only) |
 | `name` (required) | string | The file's name (its extension tells S-Mesh what it is) |
 
 ## S-Mesh commands
@@ -67,7 +69,7 @@ _No parameters._
 
 ### `create_elements_3d`
 
-Edit → Create Elements → 3D…: each selected solid (a STEP part whose faces close) filled with 4-node tetrahedra at the element size, made on this device by Netgen: the solid read again fine from the STEP with its CAD faces, the faces' borders kept as element edges, the size made smaller on fillets and round faces (4 or more elements a quarter turn, holes about 16 round), the surface remeshed, then the volume filled and the elements improved; then needles (a side under 0.15 x the tetra's longest and 0.15 x the size) are collapsed into their neighbours, and the mesh is checked: every CAD edge kept as element sides, round faces (at most 30° between neighbouring triangles, 12 or more round a hole; tips apart), continuity (each inner triangle on two tetras, closed boundary, no node twice or unused, all volumes positive, the solid's volume, one piece), given as checks. Fillets and chamfers under the size should be taken out of the STEP first. The result is a part '<part> tetra <size> mm' (*SECTION_SOLID ELFORM 10) in its own k file added to the model's k deck (a new deck if none); the solid is hidden. Gives the counts, volume, sides and the worst shape (1 = regular tetrahedron). Edit → Undo (undo) takes it back. size: mm (ask the user). parts: the solids (default: the selected parts).
+Edit → Create Elements → 3D…: each selected solid (a STEP part whose faces close) filled with 4-node tetrahedra at the element size, made on this device, in this order: 1. fillets and chamfers under the size taken out of the STEP solid (Open CASCADE defeaturing) and the solid checked (valid, BOP check, one closed solid, every edge on two faces, tolerances fixed, volume change), given as defeature (if that fails the solid is meshed as it is and defeature says why); 2. Netgen: the solid read with its CAD faces, the faces' borders kept as element edges, the size made smaller on round faces (6 a quarter turn) but never under 0.8 × the size (round faces smaller than that stay as fine as the floor allows; size_floor counts the tetrahedra under it, at features smaller than it), the surface remeshed, then the volume filled and the elements improved; then needles (a side under 0.15 x the tetra's longest and 0.15 x the size) are collapsed into their neighbours, and the mesh is checked: every CAD edge kept as element sides, round faces (at most 30° between neighbouring triangles, 12 or more round a hole; tips apart), continuity (each inner triangle on two tetras, closed boundary, no node twice or unused, all volumes positive, the solid's volume, one piece), given as checks. Fillets and chamfers under the size should be taken out of the STEP first. The result is a part '<part> tetra <size> mm' (*SECTION_SOLID ELFORM 10) in its own k file added to the model's k deck (a new deck if none); the solid is hidden. Gives the counts, volume, sides and the worst shape (1 = regular tetrahedron). Edit → Undo (undo) takes it back. size: mm (ask the user). parts: the solids (default: the selected parts).
 
 | Parameter | Type | |
 |---|---|---|
