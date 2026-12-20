@@ -1,6 +1,6 @@
 # S-Mesh MCP tools
 
-Generated from the live server's tool list (2026-12-20, 111 tools). Do not edit by hand.
+Generated from the live server's tool list (2026-12-20, 112 tools). Do not edit by hand.
 
 ## Connection and files
 
@@ -64,6 +64,14 @@ These run on the page chosen with `target` (the most recently active one by defa
 Play a short, simple chime (two quick rising notes) on the user's device, e.g. to tell the user that a longer piece of work is done. Nothing changes on the screen. The browser allows sound only after the user has touched or clicked the page once; until then (or with the device muted) the answer says played: false.
 
 _No parameters._
+
+### `create_elements_3d`
+
+Edit → Create Elements → 3D…: each selected solid (a STEP part whose faces close) filled with 4-node tetrahedra at the element size, made on this device by Netgen: its surface remeshed at the size, then the volume filled and the elements improved. The result is a part '<part> tetra <size> mm' (*SECTION_SOLID ELFORM 10) in its own k file added to the model's k deck (a new deck if none); the solid is hidden. Gives the counts, volume, sides and the worst shape (1 = regular tetrahedron). Edit → Undo (undo) takes it back. size: mm (ask the user). parts: the solids (default: the selected parts).
+
+| Parameter | Type | |
+|---|---|---|
+| `size` (required) | number | element size, mm |
 
 ### `remesh`
 
