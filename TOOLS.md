@@ -67,7 +67,7 @@ _No parameters._
 
 ### `create_elements_3d`
 
-Edit → Create Elements → 3D…: each selected solid (a STEP part whose faces close) filled with 4-node tetrahedra at the element size, made on this device by Netgen: its surface remeshed at the size, then the volume filled and the elements improved. The result is a part '<part> tetra <size> mm' (*SECTION_SOLID ELFORM 10) in its own k file added to the model's k deck (a new deck if none); the solid is hidden. Gives the counts, volume, sides and the worst shape (1 = regular tetrahedron). Edit → Undo (undo) takes it back. size: mm (ask the user). parts: the solids (default: the selected parts).
+Edit → Create Elements → 3D…: each selected solid (a STEP part whose faces close) filled with 4-node tetrahedra at the element size, made on this device by Netgen: the solid read again fine from the STEP with its CAD faces, the faces' borders kept as element edges, the size made smaller on fillets and round faces (4 or more elements a quarter turn, holes about 16 round), the surface remeshed, then the volume filled and the elements improved. The result is a part '<part> tetra <size> mm' (*SECTION_SOLID ELFORM 10) in its own k file added to the model's k deck (a new deck if none); the solid is hidden. Gives the counts, volume, sides and the worst shape (1 = regular tetrahedron). Edit → Undo (undo) takes it back. size: mm (ask the user). parts: the solids (default: the selected parts).
 
 | Parameter | Type | |
 |---|---|---|
