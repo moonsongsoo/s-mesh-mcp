@@ -1,6 +1,6 @@
 # S-Mesh MCP tools
 
-Generated from the live server's tool list (2026-12-21, 132 tools). Do not edit by hand.
+Generated from the live server's tool list (2026-12-22, 133 tools). Do not edit by hand.
 
 ## Connection and files
 
@@ -242,6 +242,14 @@ Delete parts from the model, as the context menu's (or the Edit menu's) Delete P
 Undo the last Delete Parts (Edit → Undo, ⌘Z): the model as it was, the parts back with their colours and hidden state. Up to 10 deletes back; opening another model clears it.
 
 _No parameters._
+
+### `delete_elements`
+
+Delete elements by their deck numbers (shells, solids, beams …), as Edit → Delete Elements in the element selection mode (ask the user first; undo takes it back). Their lines go out of the k files with the nodes only they used (unless another card names one); sets listing them (*SET_SHELL / _SOLID / _BEAM, node sets and segments on a node that goes) are updated, *CONSTRAINED_SPOTWELD on such a node goes. A part left without elements keeps its *PART card. The deck is read again and the page shows what else went.
+
+| Parameter | Type | |
+|---|---|---|
+| `elements` (required) | array of integer |  |
 
 ### `delete_report`
 
