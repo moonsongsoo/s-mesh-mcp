@@ -368,11 +368,14 @@ File → Settings → Visualization: gloss 0 (matte) … 50 (default) … 100 (g
 
 ### `select_mode`
 
-The selection mode (the button where the background colour's was, bottom left of the view): part (as always), element or node. Each step on carries the selection over: parts → their elements; elements → their nodes; nodes → the parts they are on. A jump (part → node) goes through the step between. In the element and node modes a tap on the model adds the element / node under it or takes a selected one away; taps here: points as [x, y] fractions of the view (0–1). No arguments: the mode and what is selected (elements by deck number per part, nodes with their number, parts and place). Undo (Edit → Undo) takes back each change.
+The selection mode (the button where the background colour's was, bottom left of the view): part (as always), element or node. Each step on carries the selection over: parts → their elements; elements → their nodes; nodes → the parts they are on. A jump (part → node) goes through the step between. In the element and node modes a tap on the model adds the element / node under it or takes a selected one away; taps here: points as [x, y] fractions of the view (0–1). No arguments: the mode and what is selected (elements by deck number per part, nodes with their number, parts and place). clear lets go of the selection (Esc), keep keeps it with its mode (V), restore brings the kept one back and its mode (W). Undo (Edit → Undo) takes back each change.
 
 | Parameter | Type | |
 |---|---|---|
 | `mode` | `part` · `element` · `node` |  |
+| `clear` | boolean | let go of the selection (Esc) |
+| `keep` | boolean | keep the selection and its mode (V) |
+| `restore` | boolean | the kept selection back, its mode too (W) |
 | `taps` | array of array of number | [[x, y], …] fractions of the view to tap in the element / node mode |
 | `max` | number |  |
 
@@ -1119,7 +1122,7 @@ Open recent model index (0 = the newest, as recent_files). My Files ones open fr
 
 ### `shortcuts`
 
-File → Settings → Keyboard shortcuts: a key alone (no ⌘ / Ctrl / Alt / Shift) outside text fields does an action; the key's place counts (F also with the Korean input on). Defaults: F fit, L left view, R right view, B bottom view, P / A / M / S the part list as PART / ASSEMBLY / MAT / SECTION, N Skills → Measure, T Add Tag (Tag on as the selection mode; the selected nodes / elements / parts tagged at once). set: { key: action (its id, or the person's own words in any language, e.g. "위에서 보기") or null to remove }, e.g. { "T": "top" } (keys: a letter, a digit, F1 … F12, a punctuation key); reset: true for the defaults. Answers the keys and every action there is.
+File → Settings → Keyboard shortcuts: a key alone (no ⌘ / Ctrl / Alt / Shift) outside text fields does an action; the key's place counts (F also with the Korean input on). Defaults: F fit, L left view, R right view, B bottom view, P / A / M / S the part list as PART / ASSEMBLY / MAT / SECTION, N Skills → Measure, T Add Tag (Tag on as the selection mode; the selected nodes / elements / parts tagged at once), V keep the selection, W bring it back (its mode too). set: { key: action (its id, or the person's own words in any language, e.g. "위에서 보기") or null to remove }, e.g. { "T": "top" } (keys: a letter, a digit, F1 … F12, a punctuation key); reset: true for the defaults. Answers the keys and every action there is.
 
 | Parameter | Type | |
 |---|---|---|
