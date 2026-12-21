@@ -1119,7 +1119,7 @@ Open recent model index (0 = the newest, as recent_files). My Files ones open fr
 
 ### `shortcuts`
 
-File → Settings → Keyboard shortcuts: a key alone (no ⌘ / Ctrl / Alt / Shift) outside text fields does an action; the key's place counts (F also with the Korean input on). Defaults: F fit, L left view, R right view, B bottom view, P / S the part list as PART / SECTION, M Skills → Measure, T Add Tag on a node. set: { key: action (its id, or the person's own words in any language, e.g. "위에서 보기") or null to remove }, e.g. { "T": "top" } (keys: a letter, a digit, F1 … F12, a punctuation key); reset: true for the defaults. Answers the keys and every action there is.
+File → Settings → Keyboard shortcuts: a key alone (no ⌘ / Ctrl / Alt / Shift) outside text fields does an action; the key's place counts (F also with the Korean input on). Defaults: F fit, L left view, R right view, B bottom view, P / M / S the part list as PART / MAT / SECTION, N Skills → Measure, T Add Tag on a node. set: { key: action (its id, or the person's own words in any language, e.g. "위에서 보기") or null to remove }, e.g. { "T": "top" } (keys: a letter, a digit, F1 … F12, a punctuation key); reset: true for the defaults. Answers the keys and every action there is.
 
 | Parameter | Type | |
 |---|---|---|
