@@ -1,6 +1,6 @@
 # S-Mesh MCP tools
 
-Generated from the live server's tool list (2026-12-21, 116 tools). Do not edit by hand.
+Generated from the live server's tool list (2026-12-21, 119 tools). Do not edit by hand.
 
 ## Connection and files
 
@@ -60,6 +60,34 @@ For a big file (a large k deck, a view3d.bin or d3plot of a run): an address to 
 ## S-Mesh commands
 
 These run on the page chosen with `target` (the most recently active one by default). Parts are named by index, name, a name pattern with `*`, or `pid:<PID>`.
+
+### `requests`
+
+The account's requests to S-Mesh (Account → Requests…) with every message and S-Mesh's answers: id, category, subject, status (open, in_progress, answered, closed), unread (an answer not read yet). id: one request (marks its answers read).
+
+| Parameter | Type | |
+|---|---|---|
+| `id` | integer |  |
+
+### `send_request`
+
+Send a request to S-Mesh, as Account → Requests… → New request, from the signed-in account, marked as sent via Claude; the page adds its facts (model, files, device, build, screen language). Use it when the user asks to report or request something to S-Mesh, and to report a bug in S-Mesh found while using it (tell the user what you sent). category: bug, feature, question, licence or other. subject: one line. text: for a bug, what was done (the commands and their arguments), what happened (the error or result, quoted), what was expected, and whether it happens again; for a feature, what and why. Written in the user's language or English. 20 new requests a day at most: add to an open one with request_reply when it is the same matter. Returns the request with its id.
+
+| Parameter | Type | |
+|---|---|---|
+| `category` (required) | `bug` · `feature` · `question` · `licence` · `other` |  |
+| `subject` (required) | string |  |
+| `text` (required) | string |  |
+
+### `request_reply`
+
+Add a message to one of the account's requests (a closed one opens again), or close it (close: true), as in Account → Requests…; marked as sent via Claude.
+
+| Parameter | Type | |
+|---|---|---|
+| `id` (required) | integer |  |
+| `text` | string |  |
+| `close` | boolean |  |
 
 ### `beep`
 
