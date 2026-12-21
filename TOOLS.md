@@ -168,7 +168,7 @@ On a narrow screen (phone upright) the part list is a drawer under the view, shu
 
 ### `parts`
 
-List the parts of the open model: index, name, PID, hidden, selected, colour set by the user, glass, steel, feature / mesh lines, triangles; not_whole: why a k part is not a whole part (no *PART card, or its MID / SECID names no *MAT / *SECTION; its row is in italics). Filter by name pattern (* = anything), by parts (the same names as the other commands: pid ranges, file: include files) and by state; page with offset / limit. brief: only index, PID, name and include file (up to 2000 a page); count: only how many.
+List the parts of the open model: index, name, PID, hidden, selected, colour set by the user, glass, steel, feature / mesh lines, triangles; rigid_wall: a part lying on a *RIGIDWALL_PLANAR plane (never picked in the view, out of the turn's centre); not_whole: why a k part is not a whole part (no *PART card, or its MID / SECID names no *MAT / *SECTION; its row is in italics). Filter by name pattern (* = anything), by parts (the same names as the other commands: pid ranges, file: include files) and by state; page with offset / limit. brief: only index, PID, name and include file (up to 2000 a page); count: only how many.
 
 | Parameter | Type | |
 |---|---|---|
