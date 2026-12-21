@@ -1,6 +1,6 @@
 # S-Mesh MCP tools
 
-Generated from the live server's tool list (2026-12-21, 119 tools). Do not edit by hand.
+Generated from the live server's tool list (2026-12-21, 124 tools). Do not edit by hand.
 
 ## Connection and files
 
@@ -803,6 +803,47 @@ Change values of a load or boundary condition's card (index from loads_bcs), wri
 | `values` | object |  |
 | `changes` | array of object |  |
 
+### `assemblies`
+
+The open model's assemblies (Edit → Create Assembly; the part list's ASSEMBLY view, button A): number, name, how many parts, their PIDs and names, how many are hidden, whether all are selected.
+
+_No parameters._
+
+### `create_assembly`
+
+Make one assembly of parts (Edit → Create Assembly makes it of the selected parts, 2 or more). Without parts: the selected parts. The part list turns to ASSEMBLY. Undone by undo.
+
+| Parameter | Type | |
+|---|---|---|
+| `parts` | array of integer or string | Parts: list indexes (from the parts command), exact names, name patterns with * (any case), "pid:<PID>", a PID range "pid:<from>-<to>" or the parts of include files "file:<file name pattern>" (e.g. "file:dummy_*.k"; the parts of the files it includes too). Names that match nothing are left out and listed as unmatched; nothing matching at all is an error. |
+| `name` | string | its name (default "Assembly <n>") |
+
+### `rename_assembly`
+
+Rename an assembly (a 0.5 s press on its row in the ASSEMBLY list). Undone by undo.
+
+| Parameter | Type | |
+|---|---|---|
+| `assembly` (required) | integer or string | the assembly: its number or its name |
+| `name` (required) | string |  |
+
+### `delete_assembly`
+
+Delete an assembly (its × in the ASSEMBLY list); its parts stay in the model. Undone by undo.
+
+| Parameter | Type | |
+|---|---|---|
+| `assembly` (required) | integer or string | the assembly: its number or its name |
+
+### `show_assembly`
+
+Act on an assembly's parts as its row does: select (a tap), add to the selection, unselect, hide / show (its eye), or show only them. Turns the part list to ASSEMBLY.
+
+| Parameter | Type | |
+|---|---|---|
+| `assembly` (required) | integer or string | the assembly: its number or its name |
+| `action` | `select` · `add` · `unselect` · `hide` · `show` · `show_only` |  |
+
 ### `sets`
 
 The sets of the k deck (the part list's SET list, button T): every *SET_ block (PART, NODE, SEGMENT, SHELL, SOLID, BEAM, DISCRETE; _LIST, _ADD, _LIST_GENERATE and _GENERAL resolved) as index, type, sid, title, keyword, file, line, used (false: no other card of the deck names it, in italics in the list; true may still be unused when a small ID is met as another value), how many items, whether it can be drawn, and for part sets their PIDs. type: only that kind (part, node, …); sid: only that number.
@@ -939,7 +980,7 @@ What the part list lists (the pull-down left of Select All): part (default), mat
 
 | Parameter | Type | |
 |---|---|---|
-| `mode` (required) | `part` · `mat` · `section` · `contact` · `control` · `set` · `bc` · `misc` |  |
+| `mode` (required) | `part` · `asm` · `mat` · `section` · `contact` · `control` · `set` · `bc` · `misc` |  |
 
 ### `refs`
 
