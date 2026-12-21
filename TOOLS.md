@@ -1,6 +1,6 @@
 # S-Mesh MCP tools
 
-Generated from the live server's tool list (2026-12-21, 130 tools). Do not edit by hand.
+Generated from the live server's tool list (2026-12-21, 131 tools). Do not edit by hand.
 
 ## Connection and files
 
@@ -94,6 +94,16 @@ Add a message to one of the account's requests (a closed one opens again), or cl
 Play a short, simple chime (two quick rising notes) on the user's device, e.g. to tell the user that a longer piece of work is done. Nothing changes on the screen. The browser allows sound only after the user has touched or clicked the page once; until then (or with the device muted) the answer says played: false.
 
 _No parameters._
+
+### `renumber`
+
+Edit → Renumber: new numbers for what is selected on the page (or the numbers given), from start: the old numbers in increasing order get start, start + 1, …; a number another item of that kind holds is passed over. Every card naming them changes too (elements and their nodes and parts, *PART's SECID / MID, sets and their items, contacts' set and part IDs, constraints, boundary conditions, loads, initial velocities, history outputs, airbags, rigid walls, dampings, coordinate systems by nodes, *MAT_ADD_); include offsets kept (the number written in a file is the deck number less its offset). kind: part / elem / node (with parts selected: those parts, their elements or their nodes; elements selected: those elements or their nodes; nodes selected: those nodes), mat / sec (the MAT / SECTION list rows whose parts are all selected), cid (the contact shown in the CONTACT list), set (the set shown in the SET list). numbers: the deck numbers to renumber instead of the selection (for set: of the shown set's type). The answer lists cards not read here that hold an old number (check). Edit → Undo (undo) takes it back. Save keeps it.
+
+| Parameter | Type | |
+|---|---|---|
+| `kind` (required) | `part` · `elem` · `node` · `mat` · `sec` · `cid` · `set` |  |
+| `start` (required) | integer |  |
+| `numbers` | array of integer |  |
 
 ### `create_elements_3d`
 
