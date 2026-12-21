@@ -1,6 +1,6 @@
 # S-Mesh MCP tools
 
-Generated from the live server's tool list (2026-12-21, 131 tools). Do not edit by hand.
+Generated from the live server's tool list (2026-12-21, 132 tools). Do not edit by hand.
 
 ## Connection and files
 
@@ -95,16 +95,23 @@ Play a short, simple chime (two quick rising notes) on the user's device, e.g. t
 
 _No parameters._
 
+### `align_normals`
+
+Edit → Align Element Normals: shells made to have their normals on one side. Which: the shells of the parts (parts, or the selected parts), or every shell joined side by side to the elements (elements, or the selected elements; beams, spot welds and other 1D elements do not join). They go in patches across shared sides from a seed (a given element, then the lowest element number left); where three or more shells meet on a side (a T) the patch goes on into the one bending least and the others make their own patches. Each shell of a patch is made to run the same way round as its seed (N1 N2 N3 N4 → N1 N4 N3 N2; a triangle N1 N3 N2); when nothing needs putting right (every patch already one way), all of them are turned round (normals reversed). Deck Check runs after and is compared with the deck before (deck_check). Edit → Undo (undo) takes it back.
+
+| Parameter | Type | |
+|---|---|---|
+| `elements` | array of integer | deck element numbers |
+
 ### `renumber`
 
-Edit → Renumber: new numbers for what is selected on the page (or the numbers given), from start: the old numbers in increasing order get start, start + 1, …; a number another item of that kind holds is passed over. Nodes of elements (by_elements) go element by element instead: from the shell holding the lowest node, each shell's nodes in its corner order N1 N2 N3 N4, then its neighbours across shared sides; a neighbour running a shared side the same way is turned (N1 N4 N3 N2) so all shells of a connected patch have their normal on one side (shells_turned); then solids and beams, then the other nodes. Every card naming them changes too (elements and their nodes and parts, *PART's SECID / MID, sets and their items, contacts' set and part IDs, constraints, boundary conditions, loads, initial velocities, history outputs, airbags, rigid walls, dampings, coordinate systems by nodes, *MAT_ADD_); include offsets kept (the number written in a file is the deck number less its offset). kind: part / elem / node (with parts selected: those parts, their elements or their nodes; elements selected: those elements or their nodes; nodes selected: those nodes), mat / sec (the MAT / SECTION list rows whose parts are all selected), cid (the contact shown in the CONTACT list), set (the set shown in the SET list). numbers: the deck numbers to renumber instead of the selection (for set: of the shown set's type). The answer lists cards not read here that hold an old number (check). Edit → Undo (undo) takes it back. Save keeps it.
+Edit → Renumber: new numbers for what is selected on the page (or the numbers given), from start: the old numbers in increasing order get start, start + 1, …; a number another item of that kind holds is passed over. Elements keep their corner order (so their normals) as they were. Every card naming them changes too (elements and their nodes and parts, *PART's SECID / MID, sets and their items, contacts' set and part IDs, constraints, boundary conditions, loads, initial velocities, history outputs, airbags, rigid walls, dampings, coordinate systems by nodes, *MAT_ADD_); include offsets kept (the number written in a file is the deck number less its offset). kind: part / elem / node (with parts selected: those parts, their elements or their nodes; elements selected: those elements or their nodes; nodes selected: those nodes), mat / sec (the MAT / SECTION list rows whose parts are all selected), cid (the contact shown in the CONTACT list), set (the set shown in the SET list). numbers: the deck numbers to renumber instead of the selection (for set: of the shown set's type). The answer lists cards not read here that hold an old number (check). Edit → Undo (undo) takes it back. Save keeps it.
 
 | Parameter | Type | |
 |---|---|---|
 | `kind` (required) | `part` · `elem` · `node` · `mat` · `sec` · `cid` · `set` |  |
 | `start` (required) | integer |  |
 | `numbers` | array of integer |  |
-| `by_elements` | boolean | kind node: number the nodes element by element (each shell's nodes in its corner order, across neighbouring shells) and turn shells so all shells of a connected patch have their normal on the same side; default true except for nodes picked one by one in the node selection mode |
 
 ### `create_elements_3d`
 
