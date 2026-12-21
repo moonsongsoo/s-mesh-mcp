@@ -97,11 +97,13 @@ _No parameters._
 
 ### `align_normals`
 
-Edit → Align Element Normals: shells made to have their normals on one side. Which: the shells of the parts (parts, or the selected parts), or every shell joined side by side to the elements (elements, or the selected elements; beams, spot welds and other 1D elements do not join). They go in patches across shared sides from a seed (a given element, then the lowest element number left); where three or more shells meet on a side (a T) the patch goes on into the one bending least and the others make their own patches. Each shell of a patch is made to run the same way round as its seed (N1 N2 N3 N4 → N1 N4 N3 N2; a triangle N1 N3 N2); when nothing needs putting right (every patch already one way), all of them are turned round (normals reversed). Deck Check runs after and is compared with the deck before (deck_check). Edit → Undo (undo) takes it back.
+Edit → Align Element Normals. Without seed: shows the shells of the parts (parts, or the selected parts) or every shell joined side by side to the elements (elements, or the selected elements; beams, spot welds and other 1D elements do not join) with the normal's side red and the other side blue, the rest of the model Glass, and waits for a tap on one of them. seed (a deck element number of those shown, or with parts / elements given: shown first then turned): every shown shell is made to run that element's way round (N1 N2 N3 N4 → N1 N4 N3 N2; a triangle N1 N3 N2) in the k file: across shared sides; where three or more shells meet on a side (a T) on only into the one bending least, the other faces after, agreeing across that side with the lowest-numbered shell; a piece joined to none: its normals on the seed's side on average. When nothing needs turning (all already one way), all are reversed. Deck Check runs after and is compared with the deck before (deck_check). Edit → Undo (undo) takes it back. off: true ends the showing (the Done button, Esc).
 
 | Parameter | Type | |
 |---|---|---|
 | `elements` | array of integer | deck element numbers |
+| `seed` | integer | the element whose way round the others take |
+| `off` | boolean |  |
 
 ### `renumber`
 
