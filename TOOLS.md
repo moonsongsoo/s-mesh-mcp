@@ -787,7 +787,7 @@ The loads and boundary conditions of the k deck (the part list's LOADS & BCs lis
 
 ### `show_bc`
 
-Show where a load or boundary condition acts (switches the part list to LOADS & BCs): index from loads_bcs. Its nodes are drawn as orange balls, its segments as yellow faces, its parts yellow; the other parts are Glass; the camera turns onto it. No index: none shown. Edit → Undo (undo) shows the one before.
+Show where a load or boundary condition acts (switches the part list to LOADS & BCs): index from loads_bcs. Its nodes are drawn as orange balls, its segments as yellow faces, its parts yellow (a *RIGIDWALL_PLANAR_…_FORCES: also its SSID segment set as faces and its nodes N1–N4 as blue balls); the other parts are Glass; the camera turns onto it. No index: none shown. Edit → Undo (undo) shows the one before.
 
 | Parameter | Type | |
 |---|---|---|
