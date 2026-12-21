@@ -811,7 +811,7 @@ _No parameters._
 
 ### `create_assembly`
 
-Make one assembly of parts (Edit → Create Assembly makes it of the selected parts, 2 or more). Without parts: the selected parts. The part list turns to ASSEMBLY. Undone by undo.
+Make one assembly of parts (Edit → Create Assembly makes it of the selected parts, 1 or more). Without parts: the selected parts. The part list turns to ASSEMBLY. Undone by undo.
 
 | Parameter | Type | |
 |---|---|---|
