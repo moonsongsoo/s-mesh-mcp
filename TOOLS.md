@@ -167,7 +167,7 @@ On a narrow screen (phone upright) the part list is a drawer under the view, shu
 
 ### `parts`
 
-List the parts of the open model: index, name, PID, hidden, selected, colour set by the user, glass, steel, feature / mesh lines, triangles. Filter by name pattern (* = anything), by parts (the same names as the other commands: pid ranges, file: include files) and by state; page with offset / limit. brief: only index, PID, name and include file (up to 2000 a page); count: only how many.
+List the parts of the open model: index, name, PID, hidden, selected, colour set by the user, glass, steel, feature / mesh lines, triangles; not_whole: why a k part is not a whole part (no *PART card, or its MID / SECID names no *MAT / *SECTION; its row is in italics). Filter by name pattern (* = anything), by parts (the same names as the other commands: pid ranges, file: include files) and by state; page with offset / limit. brief: only index, PID, name and include file (up to 2000 a page); count: only how many.
 
 | Parameter | Type | |
 |---|---|---|
@@ -804,7 +804,7 @@ Change values of a load or boundary condition's card (index from loads_bcs), wri
 
 ### `sets`
 
-The sets of the k deck (the part list's SET list, button T): every *SET_ block (PART, NODE, SEGMENT, SHELL, SOLID, BEAM, DISCRETE; _LIST, _ADD, _LIST_GENERATE and _GENERAL resolved) as index, type, sid, title, keyword, file, line, how many items, whether it can be drawn, and for part sets their PIDs. type: only that kind (part, node, …); sid: only that number.
+The sets of the k deck (the part list's SET list, button T): every *SET_ block (PART, NODE, SEGMENT, SHELL, SOLID, BEAM, DISCRETE; _LIST, _ADD, _LIST_GENERATE and _GENERAL resolved) as index, type, sid, title, keyword, file, line, used (false: no other card of the deck names it, in italics in the list; true may still be unused when a small ID is met as another value), how many items, whether it can be drawn, and for part sets their PIDs. type: only that kind (part, node, …); sid: only that number.
 
 | Parameter | Type | |
 |---|---|---|
@@ -942,7 +942,7 @@ What the part list lists (the pull-down left of Select All): part (default), mat
 
 ### `refs`
 
-The materials (MAT) or sections (SECTION) of the model: ID, keyword, title, thickness (sections), the parts using it (indexes), and whether they are all hidden / all selected.
+The materials (MAT) or sections (SECTION) of the model: ID, keyword, title, thickness (sections), the parts using it (indexes), used (false: no part uses it, in italics in the list), and whether they are all hidden / all selected.
 
 | Parameter | Type | |
 |---|---|---|
