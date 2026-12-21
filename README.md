@@ -60,6 +60,7 @@ See [examples/](examples/): a deck from your computer, parts by thickness, a car
 | Message | |
 |---|---|
 | `401`, "Needs authentication" | sign in again: run `claude mcp login s-mesh` in a terminal |
+| `404`, "Session not found" | the session was idle for 24 hours or the server was updated: the client starts a new session by itself (in Claude Code, if the tools stop working, run `/mcp` and reconnect `s-mesh`); the page you last picked with `target` is picked again |
 | "No S-Mesh page of yours is open" | open <https://s-mesh.com/home/>, sign in, keep Claude Control on |
 | "… is in the background …" | on a phone or tablet, bring S-Mesh to the front; commands wait about 20 s |
 | "give myfiles:<name> or upload:<id>" | a path on your computer was given: send the file with `upload_file` (or `upload_url` for a big one) first |
