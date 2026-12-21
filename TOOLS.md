@@ -864,7 +864,7 @@ The sets of the k deck (the part list's SET list, button T): every *SET_ block (
 
 ### `show_set`
 
-Show a set on the model (switches the part list to SET): index (from sets) or type and sid. The set's parts are drawn yellow, its nodes as orange balls, its segments and elements as yellow faces; the other parts are Glass; the camera turns onto it. Neither index nor sid: none shown.
+Show a set on the model (switches the part list to SET): index (from sets) or type and sid. A part set's parts are drawn red (hidden ones shown for it), other sets' parts yellow, nodes as orange balls, segments and elements as yellow faces; the other shown parts are Glass; the camera turns onto it. Neither index nor sid: none shown, and the view before (hidden parts, camera) comes back. Edit → Undo (undo) shows the one before.
 
 | Parameter | Type | |
 |---|---|---|
