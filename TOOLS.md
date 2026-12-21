@@ -1,6 +1,6 @@
 # S-Mesh MCP tools
 
-Generated from the live server's tool list (2026-12-21, 128 tools). Do not edit by hand.
+Generated from the live server's tool list (2026-12-21, 129 tools). Do not edit by hand.
 
 ## Connection and files
 
@@ -503,6 +503,12 @@ Skills → Find Glass: finds the glass parts (windshield, side and rear windows,
 ### `find_glass_clear`
 
 Skills → Find Glass → Clear: its list goes away (the colours stay).
+
+_No parameters._
+
+### `mass`
+
+Skills → Mass: the mass of the selected parts (none selected: every shown part), measured in the browser from the k deck: shells area × section thickness (T1–T4 mean) × RO (+ MAREA), solids volume × RO, beams length × area × RO (+ NSM; resultant / truss A, rectangle TS1 × TT1, tube, spot weld TS1), discrete beams VOL × RO, seat belts length × MPUL, *ELEMENT_MASS (with its part; one without a part, LS-DYNA's lumped mass, with the part its node is on) and *ELEMENT_MASS_PART (ADDMASS or FINMASS, the last one of a part counts); *PARAMETER / *PARAMETER_EXPRESSION values (&name) worked out; include FCTMAS / FCTLEN taken in. kg when the deck's density unit is recognised (t/mm³, kg/mm³, g/mm³, g/cm³, kg/m³ from steel-like RO), else the deck's own mass unit. Shown at the top right of the user's 3D view until the next action; gives the total, by kind, the centre of mass and the parts it could not count fully (missing). STEP parts have no material: not counted.
 
 _No parameters._
 
