@@ -1,6 +1,6 @@
 # S-Mesh MCP tools
 
-Generated from the live server's tool list (2026-12-21, 124 tools). Do not edit by hand.
+Generated from the live server's tool list (2026-12-21, 125 tools). Do not edit by hand.
 
 ## Connection and files
 
@@ -817,6 +817,14 @@ Make one assembly of parts (Edit → Create Assembly makes it of the selected pa
 |---|---|---|
 | `parts` | array of integer or string | Parts: list indexes (from the parts command), exact names, name patterns with * (any case), "pid:<PID>", a PID range "pid:<from>-<to>" or the parts of include files "file:<file name pattern>" (e.g. "file:dummy_*.k"; the parts of the files it includes too). Names that match nothing are left out and listed as unmatched; nothing matching at all is an error. |
 | `name` | string | its name (default "Assembly <n>") |
+
+### `assembly_card`
+
+Open an assembly's card (a 0.5 s press on its row in the ASSEMBLY list): its comment lines as written at the end of the main k file, above *END, with its name to change (rename_assembly). Returns the lines.
+
+| Parameter | Type | |
+|---|---|---|
+| `assembly` (required) | integer or string | the assembly: its number or its name |
 
 ### `rename_assembly`
 
