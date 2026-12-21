@@ -1,6 +1,6 @@
 # S-Mesh MCP tools
 
-Generated from the live server's tool list (2026-12-21, 126 tools). Do not edit by hand.
+Generated from the live server's tool list (2026-12-21, 128 tools). Do not edit by hand.
 
 ## Connection and files
 
@@ -586,12 +586,34 @@ Move the camera as a finger or the mouse would, about the point looked at: turn 
 
 ### `part_at`
 
-Which part is at a point of the view: x, y as fractions of the view (0,0 top left; 0.5,0.5 the centre).
+Which part is at a point of the view: x, y as fractions of the view (0,0 top left; 0.5,0.5 the centre). For a k part also the node nearest the point and the element there, in the deck's numbers (include offsets in), and the point.
 
 | Parameter | Type | |
 |---|---|---|
 | `x` (required) | number |  |
 | `y` (required) | number |  |
+
+### `part_ids`
+
+The deck's numbers of k parts (include offsets in): each part's nodes (all the nodes its elements use, inside a solid too) and elements (shells, solids, beams) as count, lowest, highest and the ranges of numbers that follow on (from–to; a part's numbers often come in a few ranges with gaps: give the ranges, not just lowest–highest). The *PART card window shows the same under its place. parts: default the selected parts. list: true also gives every number (a big part: a long answer). max_ranges: ranges given per part (default 200; range_count says how many there are). The first call on a deck reads it once (the Camry about 10 s).
+
+| Parameter | Type | |
+|---|---|---|
+| `parts` | array of integer or string | Parts: list indexes (from the parts command), exact names, name patterns with * (any case), "pid:<PID>", a PID range "pid:<from>-<to>" or the parts of include files "file:<file name pattern>" (e.g. "file:dummy_*.k"; the parts of the files it includes too). Names that match nothing are left out and listed as unmatched; nothing matching at all is an error. |
+| `list` | boolean |  |
+| `max_ranges` | integer |  |
+
+### `find_ids`
+
+Find by the deck's numbers (include offsets in): node (node numbers: the parts holding each, and where it is), element (element numbers: its part and kind, and where it is), pid (part IDs). The parts found are selected (select: false leaves the selection) and, with look (default true), the view turns to the first found and a yellow ball marks each found node or element on the user's page; Edit → Undo (undo) brings back the selection before. Numbers not in the deck are listed in not_found. A node inside a solid has a part but no ball (only the outside is drawn).
+
+| Parameter | Type | |
+|---|---|---|
+| `node` | array of integer |  |
+| `element` | array of integer |  |
+| `pid` | array of integer |  |
+| `select` | boolean |  |
+| `look` | boolean |  |
 
 ### `capture`
 
