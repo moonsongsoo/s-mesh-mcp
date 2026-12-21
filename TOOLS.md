@@ -1,6 +1,6 @@
 # S-Mesh MCP tools
 
-Generated from the live server's tool list (2026-12-21, 129 tools). Do not edit by hand.
+Generated from the live server's tool list (2026-12-21, 130 tools). Do not edit by hand.
 
 ## Connection and files
 
@@ -365,6 +365,16 @@ File → Settings → Visualization: gloss 0 (matte) … 50 (default) … 100 (g
 | `step_quality` | `normal` · `fine` |  |
 | `theme` | `system` · `light` · `dark` |  |
 | `assembly_include` | `main` · `sub` | Settings → Assembly: a k deck added as an include (File → Add to Model as Include, open_files as_include) goes into a new main deck (main, default) or into the open deck (sub) |
+
+### `select_mode`
+
+The selection mode (the button where the background colour's was, bottom left of the view): part (as always), element or node. Each step on carries the selection over: parts → their elements; elements → their nodes; nodes → the parts they are on. A jump (part → node) goes through the step between. In the element and node modes a tap on the model adds the element / node under it or takes a selected one away; taps here: points as [x, y] fractions of the view (0–1). No arguments: the mode and what is selected (elements by deck number per part, nodes with their number, parts and place). Undo (Edit → Undo) takes back each change.
+
+| Parameter | Type | |
+|---|---|---|
+| `mode` | `part` · `element` · `node` |  |
+| `taps` | array of array of number | [[x, y], …] fractions of the view to tap in the element / node mode |
+| `max` | number |  |
 
 ### `tags`
 
