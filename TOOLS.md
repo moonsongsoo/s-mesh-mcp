@@ -805,7 +805,7 @@ Change values of a load or boundary condition's card (index from loads_bcs), wri
 
 ### `assemblies`
 
-The open model's assemblies (Edit → Create Assembly; the part list's ASSEMBLY view, button A): number, name, how many parts, their PIDs and names, how many are hidden, whether all are selected.
+The open model's assemblies (Edit → Create Assembly; the part list's ASSEMBLY view, button A): number, name, how many parts, their PIDs and names, how many are hidden, whether all are selected. Once there is one, RESTS (number 0, auto: true) is there too: the parts in no other assembly, kept by S-Mesh as the others change (gone when it is empty; not renamed or deleted).
 
 _No parameters._
 
