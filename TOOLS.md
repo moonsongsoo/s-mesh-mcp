@@ -1,6 +1,6 @@
 # S-Mesh MCP tools
 
-Generated from the live server's tool list (2026-12-21, 125 tools). Do not edit by hand.
+Generated from the live server's tool list (2026-12-21, 126 tools). Do not edit by hand.
 
 ## Connection and files
 
@@ -705,6 +705,14 @@ Delete a file from My Files (cannot be undone: ask the user first).
 | Parameter | Type | |
 |---|---|---|
 | `name` (required) | string |  |
+
+### `show_box`
+
+Draw the box(es) of a *DEFINE_BOX card (index from control_cards; _LOCAL, _ADAPTIVE, _COARSEN, _SPH, _TITLE too) translucent orange on the model, as a tap on its row in the CONTROL list (switches the list to CONTROL); the include's transforms applied. No index: none drawn. Edit → Undo (undo) shows the card before.
+
+| Parameter | Type | |
+|---|---|---|
+| `index` | integer |  |
 
 ### `control_cards`
 
