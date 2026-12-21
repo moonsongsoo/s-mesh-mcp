@@ -159,11 +159,12 @@ Add include files the deck names but that were not opened (the dashed icons in t
 
 ### `part_list`
 
-On a narrow screen (phone upright) the part list is a drawer under the view, shut at first: open or shut it (open: true / false; leave out to only ask). Elsewhere the list is always shown.
+On a narrow screen (phone upright) the part list is a drawer under the view, shut at first: open or shut it (open: true / false; leave out to only ask). Elsewhere the list is always shown, beside the view: width sets its width in px (180 to 60 % of the window, at most 900; 280 at first), as dragging the line between the list and the view; Edit → Undo takes it back.
 
 | Parameter | Type | |
 |---|---|---|
 | `open` | boolean |  |
+| `width` | number |  |
 
 ### `parts`
 
