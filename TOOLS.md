@@ -427,7 +427,7 @@ Which tags are shown: all, user (the user's), claude (Claude's) or none; look_at
 
 ### `tag_pick`
 
-Add Tag as the person does it: the next tap on the model puts the user's tag there (on: false stops); kind: node, element or part (Tags → Tag on, kept in this browser).
+Add Tag as the person does it: the next tap on the model puts the user's tag there (on: false stops); kind: node, element or part (Tags → Tag on, kept in this browser). Without kind, Tag on follows the selection mode (select_mode), and when nodes / elements / parts are already selected in it, a tag goes on each of them at once (one Undo takes them away).
 
 | Parameter | Type | |
 |---|---|---|
