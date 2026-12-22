@@ -38,7 +38,7 @@ Run several tools one after another in one call (fewer round trips): steps [{too
 
 ### `upload_file`
 
-Hand a file (a k deck, an include, a STEP or a .cae3d) to S-Mesh, base64, in pieces for a big one: the first call (without upload) gives an upload id; send the next pieces with it; end: false on every piece but the last (default true). At most about 40 MB of file per call (for a bigger file use upload_url). Then pass "upload:<id>" as a path to open_files, include_add or open_results. Kept 10 minutes.
+Hand a file (a k deck, an include, a STEP or a .smh / .cae3d) to S-Mesh, base64, in pieces for a big one: the first call (without upload) gives an upload id; send the next pieces with it; end: false on every piece but the last (default true). At most about 40 MB of file per call (for a bigger file use upload_url). Then pass "upload:<id>" as a path to open_files, include_add or open_results. Kept 10 minutes.
 
 | Parameter | Type | |
 |---|---|---|
@@ -716,7 +716,7 @@ The results shown on the model (after open_results): pick the state (frame, 0 = 
 
 ### `open_files`
 
-File → Open (or Add to Model with add: true): CAE3D, STEP (.step .stp) or LS-DYNA k (.k .key .dyn .inc, give a deck with its include files together). Open replaces the model without asking about unsaved changes.
+File → Open (or Add to Model with add: true): S-Mesh's own file (.smh, or the older .cae3d), STEP (.step .stp) or LS-DYNA k (.k .key .dyn .inc, give a deck with its include files together). Open replaces the model without asking about unsaved changes.
 
 | Parameter | Type | |
 |---|---|---|
@@ -727,16 +727,16 @@ File → Open (or Add to Model with add: true): CAE3D, STEP (.step .stp) or LS-D
 
 ### `save`
 
-File → Save (format cae3d: S-Mesh's own file with the colours, glass, steel and lines of the parts, the tags and assemblies, and the k and STEP files as they are) or Export as LS-DYNA k (format k), written to path. A deck with include files is written as a zip of one folder (the deck and every include file, include paths cut to bare names): give a .zip path.
+File → Save (format smh, the default: S-Mesh's own file, name it .smh; cae3d is the same file under its older name; with the colours, glass, steel and lines of the parts, the tags and assemblies, and the k and STEP files as they are) or Export as LS-DYNA k (format k), written to path. A deck with include files is written as a zip of one folder (the deck and every include file, include paths cut to bare names): give a .zip path.
 
 | Parameter | Type | |
 |---|---|---|
 | `path` (required) | string | A file name; the file comes back in the answer |
-| `format` | `cae3d` · `k` |  |
+| `format` | `smh` · `cae3d` · `k` |  |
 
 ### `my_files`
 
-File → My Files: the account's .cae3d files on the server (the same on every device): name, size, when and on which device saved, where it is open. Needs a signed-in page.
+File → My Files: the account's S-Mesh files (.smh, .cae3d) on the server (the same on every device): name, size, when and on which device saved, where it is open. Needs a signed-in page.
 
 _No parameters._
 
@@ -762,7 +762,7 @@ _No parameters._
 
 ### `save_my_file`
 
-File → Save to My Files: the open model as a .cae3d on the server (name: default the model's; a different file with that name stays and this one gets "name 2"). Its settings (colours, hidden parts, look) are kept in the account anyway.
+File → Save to My Files: the open model as a .smh on the server (name: default the model's; a different file with that name stays and this one gets "name 2"). Its settings (colours, hidden parts, look) are kept in the account anyway.
 
 | Parameter | Type | |
 |---|---|---|
