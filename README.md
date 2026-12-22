@@ -1,7 +1,7 @@
 # S-Mesh MCP
 
 Let Claude (or any MCP client) drive **S-Mesh**, the web 3D pre-processor and viewer at <https://s-mesh.com/home/>: open
-LS-DYNA k decks (with includes), STEP and `.cae3d` models, show / hide / select / colour parts, read and change `*PART`, `*MAT`
+LS-DYNA k decks (with includes), STEP and `.smh` (or older `.cae3d`) models, show / hide / select / colour parts, read and change `*PART`, `*MAT`
 and `*SECTION` cards, find parts by values (`t1<1`, `mid=2000001`, `sigy>300`), section views, tags, results (d3plot), pictures
 and movies — on the S-Mesh page you have open, while you watch.
 
