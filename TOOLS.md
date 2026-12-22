@@ -727,7 +727,7 @@ File → Open (or Add to Model with add: true): S-Mesh's own file (.smh, or the 
 
 ### `save`
 
-File → Save (format smh, the default: S-Mesh's own file, name it .smh; cae3d is the same file under its older name; with the colours, glass, steel and lines of the parts, the tags and assemblies, and the k and STEP files as they are) or Export as LS-DYNA k (format k), written to path. A deck with include files is written as a zip of one folder (the deck and every include file, include paths cut to bare names): give a .zip path.
+File → Save (format smh, the default: S-Mesh's own file, name it .smh; cae3d is the same file under its older name; with the colours, glass, steel and lines of the parts, the tags and assemblies, the view (hidden parts, presets, section, camera, look, the results' reference points), and the k and STEP files as they are) or Export as LS-DYNA k (format k), written to path. A deck with include files is written as a zip of one folder (the deck and every include file, include paths cut to bare names): give a .zip path.
 
 | Parameter | Type | |
 |---|---|---|
