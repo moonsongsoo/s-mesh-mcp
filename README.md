@@ -22,7 +22,7 @@ all; Claude Code keeps the sign-in from then on. Claude Code sessions started af
 does not (start a new one). `--scope user` makes it work in every folder (without it, only in the folder you ran it in).
 
 Keep an S-Mesh page open (<https://s-mesh.com/home/>), signed in, with **Claude Control: On** in the account menu (the default),
-and ask, for example: *"Open my seat model from My Files in S-Mesh and show only the parts thinner than 1 mm."*
+and ask, for example: *"Open my seat model from My Cloud in S-Mesh and show only the parts thinner than 1 mm."*
 
 ## What a connection can do
 
@@ -45,11 +45,11 @@ The full list with parameters is [TOOLS.md](TOOLS.md), generated from the server
 
 **Files.** The server cannot read files on your computer by their path. A file parameter takes:
 
-- `"myfiles:<name>"`: a file in your S-Mesh My Files (the same on all your devices), or
+- `"myfiles:<name>"`: a file in your S-Mesh My Cloud (the same on all your devices), or
 - `"upload:<id>"`: a file sent first with `upload_file`, or with `upload_url` and `curl -T` for a big one (kept 10 minutes; an `upload_url` address takes one file, once).
 
 Files a command writes (`capture`, `save`, `movie`) come back in the answer: pictures as images, other files as base64 resources
-(up to 25 MB; save bigger models to My Files with `save_my_file`).
+(up to 25 MB; save bigger models to My Cloud with `save_my_file`).
 
 ## Examples
 
