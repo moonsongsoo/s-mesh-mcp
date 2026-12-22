@@ -1,6 +1,6 @@
 # S-Mesh MCP tools
 
-Generated from the live server's tool list (2026-12-22, 133 tools). Do not edit by hand.
+Generated from the live server's tool list (2026-12-22, 134 tools). Do not edit by hand.
 
 ## Connection and files
 
@@ -231,7 +231,7 @@ Hide parts (as the eye in the part list: the selection stays). Undo with undo_hi
 
 ### `delete_parts`
 
-Delete parts from the model, as the context menu's (or the Edit menu's) Delete Parts (ask the user first; undo takes it back). In a k deck their *PART cards and elements are taken out of the k files with what hangs on them: the *MAT and *SECTION cards only they used, the spot weld beams (ELFORM 9 / *MAT_SPOTWELD) with an end on them (a weld part left empty goes too), *CONSTRAINED_SPOTWELD on their nodes, the nodes only they used (unless another card such as a constraint or a load names one); *SET_PART / _NODE / _SHELL / _SOLID / _BEAM / _SEGMENT lose those items. The deck is read again and a window on the page lists what else was deleted and which sets were updated (the answer gives the same). STEP parts leave the part list. Save (or Save to My Files) keeps the change.
+Delete parts from the model, as the context menu's (or the Edit menu's) Delete Parts (ask the user first; undo takes it back). In a k deck their *PART cards and elements are taken out of the k files with what hangs on them: the *MAT and *SECTION cards only they used, the spot weld beams (ELFORM 9 / *MAT_SPOTWELD) with an end on them (a weld part left empty goes too), *CONSTRAINED_SPOTWELD on their nodes, the nodes only they used (unless another card such as a constraint or a load names one); *SET_PART / _NODE / _SHELL / _SOLID / _BEAM / _SEGMENT lose those items. The deck is read again and a window on the page lists what else was deleted and which sets were updated (the answer gives the same). STEP parts leave the part list. Save (or Save to My Cloud) keeps the change.
 
 | Parameter | Type | |
 |---|---|---|
@@ -736,13 +736,13 @@ File → Save (format smh, the default: S-Mesh's own file, name it .smh; cae3d i
 
 ### `my_files`
 
-File → My Files: the account's S-Mesh files (.smh, .cae3d) on the server (the same on every device): name, size, when and on which device saved, where it is open. Needs a signed-in page.
+File → My Cloud: the account's S-Mesh files (.smh, .cae3d) on the server (the same on every device): name, size, when and on which device saved, where it is open. Needs a signed-in page.
 
 _No parameters._
 
 ### `open_my_file`
 
-Open a file from My Files (to have the same model on another device). Like any model opened on a signed-in page, this page takes it over; its settings come from the account.
+Open a file from My Cloud (to have the same model on another device). Like any model opened on a signed-in page, this page takes it over; its settings come from the account.
 
 | Parameter | Type | |
 |---|---|---|
@@ -750,9 +750,17 @@ Open a file from My Files (to have the same model on another device). Like any m
 
 ### `reopen`
 
-Reopen (the icon in the middle of a locked page): load the model here again when it was opened on another device; this page then holds it (latest settings from the account) and the other page is locked.
+Reopen (the icon in the middle of a locked page): go on with the model here when it was opened on another device: this page holds it again, as it is on this page (what was changed there comes with a .smh saved there), and the other page is locked.
 
 _No parameters._
+
+### `earlier_view`
+
+Until 2026-12-22 S-Mesh kept the view of a model (colours, hidden parts, tags, assemblies, presets, camera) in the account; now it is in the .smh only. When a model is opened that has such an earlier view, a bar offers it: this puts it on (Edit → Undo takes it back; save the model as .smh to keep it). ask: true only tells whether there is one.
+
+| Parameter | Type | |
+|---|---|---|
+| `ask` | boolean |  |
 
 ### `session`
 
@@ -762,7 +770,7 @@ _No parameters._
 
 ### `save_my_file`
 
-File → Save to My Files: the open model as a .smh on the server (name: default the model's; a different file with that name stays and this one gets "name 2"). Its settings (colours, hidden parts, look) are kept in the account anyway.
+File → Save to My Cloud: the open model as a .smh on the server (name: default the model's; a different file with that name stays and this one gets "name 2"). Its view, tags and assemblies are in the file.
 
 | Parameter | Type | |
 |---|---|---|
@@ -770,7 +778,7 @@ File → Save to My Files: the open model as a .smh on the server (name: default
 
 ### `delete_my_file`
 
-Delete a file from My Files (cannot be undone: ask the user first).
+Delete a file from My Cloud (cannot be undone: ask the user first).
 
 | Parameter | Type | |
 |---|---|---|
@@ -1142,7 +1150,7 @@ _No parameters._
 
 ### `open_recent`
 
-Open recent model index (0 = the newest, as recent_files). My Files ones open from the server; ones with handles open where the browser still allows reading them (else the user opens it on the device: File → Open Recent); the others need the files chosen on the device (for files from the Mac, use open_files with the path).
+Open recent model index (0 = the newest, as recent_files). My Cloud ones open from the server; ones with handles open where the browser still allows reading them (else the user opens it on the device: File → Open Recent); the others need the files chosen on the device (for files from the Mac, use open_files with the path).
 
 | Parameter | Type | |
 |---|---|---|
