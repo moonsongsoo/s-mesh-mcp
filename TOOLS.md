@@ -150,7 +150,7 @@ Smooth More (the window after Create Elements): more smoothing passes on the las
 
 ### `create_elements`
 
-Edit → Create Elements…: shell elements on each selected surface (a STEP part whose faces do not close, or a mid surface) for the element size in mm, made on this device by the line rules: lines on the surface first (flanges 3 layers or more, holes offset size and 2 x size, bends like contour lines), temporary nodes on them square to their neighbours, then elements keeping those nodes. The elements go into the model's k deck ('<part> mesh <size> mm', a new deck if none) with the lines and temporary nodes as hidden beam parts; Edit → Undo (undo) takes them back. size: mm (ask the user; it changes from mesh to mesh). parts: the surfaces (default: the selected parts).
+Edit → Create Elements…: shell elements on each selected surface (a STEP part whose faces do not close, or a mid surface) for the element size in mm, made on this device by the line rules: lines on the surface first (flanges 3 layers or more, holes offset size and 2 x size, bends like contour lines), temporary nodes on them square to their neighbours, then elements keeping those nodes. Every line of the CAD geometry carries nodes and is element sides: the borders between its faces, smooth ones (a fillet's) and split lines too, and a closed face's seam (mesh.cad_lines: lines, sides, kept). The elements go into the model's k deck ('<part> mesh <size> mm', a new deck if none) with the lines and temporary nodes as hidden beam parts; Edit → Undo (undo) takes them back. size: mm (ask the user; it changes from mesh to mesh). parts: the surfaces (default: the selected parts).
 
 | Parameter | Type | |
 |---|---|---|
