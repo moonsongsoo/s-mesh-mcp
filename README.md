@@ -49,7 +49,7 @@ The full list with parameters is [TOOLS.md](TOOLS.md), generated from the server
 - `"upload:<id>"`: a file sent first with `upload_file`, or with `upload_url` and `curl -T` for a big one (kept 10 minutes; an `upload_url` address takes one file, once).
 
 Files a command writes (`capture`, `save`, `movie`) come back in the answer: pictures as images, other files as base64 resources
-(up to 25 MB; save bigger models to My Cloud with `save_my_file`).
+(up to 8 MB; a bigger file comes back as a one-time download address).
 
 ## Examples
 
