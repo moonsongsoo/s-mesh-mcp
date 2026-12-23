@@ -583,13 +583,14 @@ _No parameters._
 
 ### `section`
 
-The section view: a plane square to the x, y or z axis cuts the model (the Section button: a tap shows X / Y / Z over it, a tap on one cuts; a tap on the button then takes the section away). axis 'o' takes it away. at: the plane's coordinate (model units, mm; default the whole model's middle). side: '+' the +axis half solid, '-' the −axis half, '0' only the section's lines; the other half is glass and not picked (+axis) instead of the lower. Without parameters: what it is now, with the slider's range
+The section view: a plane square to the x, y or z axis cuts the model (the Section button: a tap shows X / Y / Z over it, a tap on one cuts; a tap on the button then takes the section away). axis 'o' takes it away. at: the plane's coordinate (model units, mm; default the whole model's middle). side: '+' the +axis half solid, '-' the −axis half, '0' only the section's lines; the other half is glass and not picked (+axis) instead of the lower. cut_away: the other half as glass (default) or hidden altogether (the button at the slider's left end). On a keyboard = and - move the plane by 1 mm. Without parameters: what it is now, with the slider's range
 
 | Parameter | Type | |
 |---|---|---|
 | `axis` | `o` · `x` · `y` · `z` |  |
 | `at` | number |  |
 | `side` | `+` · `-` · `0` |  |
+| `cut_away` | `glass` · `hidden` |  |
 
 ### `movie`
 
