@@ -1,6 +1,6 @@
 # S-Mesh MCP tools
 
-Generated from the live server's tool list (2026-12-24, 134 tools). Do not edit by hand.
+Generated from the live server's tool list (2026-12-24, 135 tools). Do not edit by hand.
 
 ## Connection and files
 
@@ -555,6 +555,26 @@ _No parameters._
 Skills → Mass: the mass of the selected parts (none selected: every shown part), measured in the browser from the k deck: shells area × section thickness (T1–T4 mean) × RO (+ MAREA), solids volume × RO, beams length × area × RO (+ NSM; resultant / truss A, rectangle TS1 × TT1, tube, spot weld TS1), discrete beams VOL × RO, seat belts length × MPUL, *ELEMENT_MASS (with its part; one without a part, LS-DYNA's lumped mass, with the part its node is on) and *ELEMENT_MASS_PART (ADDMASS or FINMASS, the last one of a part counts); *PARAMETER / *PARAMETER_EXPRESSION values (&name) worked out; include FCTMAS / FCTLEN taken in. kg when the deck's density unit is recognised (t/mm³, kg/mm³, g/mm³, g/cm³, kg/m³ from steel-like RO), else the deck's own mass unit. Shown at the top right of the user's 3D view until the next action; gives the total, by kind, the centre of mass and the parts it could not count fully (missing). STEP parts have no material: not counted.
 
 _No parameters._
+
+### `make_bolt`
+
+Skills → Bolt, Nut & Washer: a bolt with its nut and washers in 8-node solids, as new parts of the k deck (its own include file; a new deck if none; Edit → Undo takes it back). size and element_size are asked of the user; the rest has values of its own. Sizes from the standards (hexagon ISO 4014/4017 and ISO 4032, flange EN 1665 and EN 1661 up to M20, washers ISO 7089). Where: hole, a point [x, y, z] at the edge of a round hole (shell, solid or STEP part): the bolt goes in square to it, the grip is the plates found there and the length the next standard one, the head on the side the view looks from (head_side to choose: a direction pointing from the plates to the head); holes: several at once; or at and axis (the head's bearing face and the direction from head to nut); none: the origin, along z. grip: the plates' thickness between head and nut without the washers (give it where the plates are apart, e.g. with a tube between). It answers with the parts, the place, the hole found and the mesh quality. It makes no hole, no contact and no preload: ask the user for the preload each time.
+
+| Parameter | Type | |
+|---|---|---|
+| `size` (required) | `M5` · `M6` · `M8` · `M10` · `M12` · `M14` · `M16` · `M20` · `M24` |  |
+| `element_size` (required) | number | mm |
+| `length` | number | under the head, mm (default: the next standard length) |
+| `grip` | number |  |
+| `head` | `hex` · `flange` |  |
+| `nut` | `hex` · `flange` · `none` |  |
+| `washers` | `none` · `head` · `nut` · `both` |  |
+| `class` | `8.8` · `10.9` · `12.9` |  |
+| `hole` | array of number |  |
+| `holes` | array of array of number |  |
+| `head_side` | array of number |  |
+| `at` | array of number |  |
+| `axis` | array of number |  |
 
 ### `penetration_check`
 
