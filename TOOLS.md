@@ -1,6 +1,6 @@
 # S-Mesh MCP tools
 
-Generated from the live server's tool list (2026-12-24, 135 tools). Do not edit by hand.
+Generated from the live server's tool list (2026-12-25, 135 tools). Do not edit by hand.
 
 ## Connection and files
 
@@ -725,7 +725,7 @@ File → Open Results: a view3d.bin (a 3D view file of a run) or a d3plot family
 
 ### `results`
 
-The results shown on the model (after open_results): pick the state (frame, 0 = first, -1 = last, or time: the nearest state), the contour (field: a key from fields, or parts for the parts' own colours), play the animation or stop it, close them. Returns what is shown.
+The results shown on the model (after open_results): pick the state (frame, 0 = first, -1 = last, or time: the nearest state), the contour (field: a key from fields, or parts for the parts' own colours), play the animation or stop it, close them. On a keyboard the arrow keys do it: right / left one state on / back, down the first state, up the last. Returns what is shown.
 
 | Parameter | Type | |
 |---|---|---|
