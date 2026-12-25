@@ -1,6 +1,6 @@
 # S-Mesh MCP tools
 
-Generated from the live server's tool list (2026-12-25, 135 tools). Do not edit by hand.
+Generated from the live server's tool list (2026-12-26, 135 tools). Do not edit by hand.
 
 ## Connection and files
 
@@ -50,7 +50,7 @@ Hand a file (a k deck, an include, a STEP or a .smh / .cae3d) to S-Mesh, base64,
 
 ### `upload_url`
 
-For a big file (a large k deck, a view3d.bin or d3plot of a run): an address to send the file to by plain HTTP PUT, so its bytes do not go through the conversation. Send it from the machine that has the file, e.g. curl -T <file> "<url>" (the answer gives the command); the address takes one file, once, within 10 minutes, up to 1 GB. Then pass "upload:<id>" as a path to open_files, include_add or open_results, as with upload_file.
+For a big file (a large k deck, a .zmh results file or d3plot of a run): an address to send the file to by plain HTTP PUT, so its bytes do not go through the conversation. Send it from the machine that has the file, e.g. curl -T <file> "<url>" (the answer gives the command); the address takes one file, once, within 10 minutes, up to 1 GB. Then pass "upload:<id>" as a path to open_files, include_add or open_results, as with upload_file.
 
 | Parameter | Type | |
 |---|---|---|
@@ -470,7 +470,7 @@ Add Tag as the person does it: the next tap on the model puts the user's tag the
 
 ### `compare_results`
 
-Skills → Compare Runs: a second run's results (view3d.bin or a d3plot family) on the results open now (open_results first), at the nearest state in time. overlay (default true): the second run's parts drawn over the model in see-through orange. difference (default true): the contour 'Difference to <run>' (mm) = how far each node is from the same node of the other run (nodes that start at the same place; parts that differ show silver). paths left out: only change overlay / difference of the comparison open now. Returns the nodes matched and the largest difference with its state and time.
+Skills → Compare Runs: a second run's results (.zmh, .bin or a d3plot family) on the results open now (open_results first), at the nearest state in time. overlay (default true): the second run's parts drawn over the model in see-through orange. difference (default true): the contour 'Difference to <run>' (mm) = how far each node is from the same node of the other run (nodes that start at the same place; parts that differ show silver). paths left out: only change overlay / difference of the comparison open now. Returns the nodes matched and the largest difference with its state and time.
 
 | Parameter | Type | |
 |---|---|---|
@@ -717,7 +717,7 @@ The post window's Element / Node button (Element for element fields such as stre
 
 ### `open_results`
 
-File → Open Results: a view3d.bin (a 3D view file of a run) or a d3plot family (d3plot, d3plot01 …, all given; converted to a view3d.bin in the page itself, on the machine that has it open: nothing goes to a server) drawn on the open model, part by part by PID: the deformed shape over time and a contour.
+File → Open Results: a .zmh results file (or an older view3d.bin, the 3D view file of a run) or a d3plot family (d3plot, d3plot01 …, all given; converted to a .zmh in the page itself, on the machine that has it open: nothing goes to a server) drawn on the open model, part by part by PID: the deformed shape over time and a contour.
 
 | Parameter | Type | |
 |---|---|---|
