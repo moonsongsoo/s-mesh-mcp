@@ -558,7 +558,7 @@ _No parameters._
 
 ### `make_bolt`
 
-Skills → Bolt, Nut & Washer: a bolt with its nut and washers in 8-node solids, as new parts of the k deck (its own include file; a new deck if none; Edit → Undo takes it back). size and element_size are asked of the user; the rest has values of its own. Sizes from the standards (hexagon ISO 4014/4017 and ISO 4032, flange EN 1665 and EN 1661 up to M20, washers ISO 7089). Where: hole, a point [x, y, z] at the edge of a round hole (shell, solid or STEP part): the bolt goes in square to it, the grip is the plates found there and the length the next standard one, the head on the side the view looks from (head_side to choose: a direction pointing from the plates to the head); holes: several at once; or at and axis (the head's bearing face and the direction from head to nut); none: the origin, along z. grip: the plates' thickness between head and nut without the washers (give it where the plates are apart, e.g. with a tube between). It answers with the parts, the place, the hole found and the mesh quality. It makes no hole, no contact and no preload: ask the user for the preload each time.
+Skills → Bolt, Nut & Washer: a bolt with its nut and washers in 8-node solids, as new parts of the k deck (its own include file; a new deck if none; Edit → Undo takes it back). size and element_size are asked of the user; the rest has values of its own. Sizes from the standards (hexagon ISO 4014/4017 and ISO 4032, flange EN 1665 and EN 1661 up to M20, washers ISO 7089). Where: hole, a point [x, y, z] at the edge of a round hole (shell, solid or STEP part): the bolt goes in square to it, the grip is the plates found there and the length the next standard one, the head on the side the view looks from (head_side to choose: a direction pointing from the plates to the head); holes: several at once; or at and axis (the head's bearing face and the direction from head to nut); none: the origin, along z. grip: the plates' thickness between head and nut without the washers (give it where the plates are apart, e.g. with a tube between). It answers with the parts, the place, the hole found and the mesh quality. The material and the nodes are written in the deck's units, found from its own steel and aluminium cards (the answer's units; a note when they were not recognised, then ask the user and give units); size, element_size, length and grip are always mm, points and places the deck's length unit. It makes no hole, no contact and no preload: ask the user for the preload each time.
 
 | Parameter | Type | |
 |---|---|---|
@@ -570,6 +570,7 @@ Skills → Bolt, Nut & Washer: a bolt with its nut and washers in 8-node solids,
 | `nut` | `hex` · `flange` · `none` |  |
 | `washers` | `none` · `head` · `nut` · `both` |  |
 | `class` | `8.8` · `10.9` · `12.9` |  |
+| `units` | `auto` · `t-mm-s` · `kg-mm-ms` · `g-mm-ms` · `kg-mm-s` · `kg-m-s` · `g-cm-us` · `lbf-in-s` |  |
 | `hole` | array of number |  |
 | `holes` | array of array of number |  |
 | `head_side` | array of number |  |
