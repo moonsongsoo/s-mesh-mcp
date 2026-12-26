@@ -251,7 +251,7 @@ _No parameters._
 
 ### `delete_elements`
 
-Delete elements by their deck numbers (shells, solids, beams …), as Edit → Delete Elements in the element selection mode (ask the user first; undo takes it back). Their lines go out of the k files with the nodes only they used (unless another card names one); sets listing them (*SET_SHELL / _SOLID / _BEAM, node sets and segments on a node that goes) are updated, *CONSTRAINED_SPOTWELD on such a node goes. A part left without elements keeps its *PART card. The deck is read again and the page shows what else went.
+Delete elements by their deck numbers (shells, solids, beams …), as Edit → Delete Elements in the element selection mode (ask the user first; undo takes it back). Their lines go out of the k files with the nodes only they used (unless another card names one); sets listing them (*SET_SHELL / _SOLID / _BEAM, node sets and segments on a node that goes) are updated, *CONSTRAINED_SPOTWELD on such a node goes. A part left without elements keeps its *PART card. The deck is read again and the page shows what else went. Elements joined to the deleted ones that are now joined to nothing (no shared node, rigid part, rigid body, spot weld, joint or boundary condition; tied contacts are not looked at) come back as left_hanging, selected in the element mode with a note at the top of the view: tell the user, and ask before deleting them.
 
 | Parameter | Type | |
 |---|---|---|
