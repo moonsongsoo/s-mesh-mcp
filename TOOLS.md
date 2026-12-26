@@ -122,6 +122,7 @@ Edit → Create Elements → 3D…: each selected solid (a STEP part whose faces
 | Parameter | Type | |
 |---|---|---|
 | `size` (required) | number | element size, mm |
+| `units` | `auto` · `t-mm-s` · `kg-mm-ms` · `g-mm-ms` · `kg-mm-s` · `kg-m-s` · `g-cm-us` · `lbf-in-s` | the units the new nodes and steel are written in; auto (default): the deck's, found from its own steel and aluminium cards. A note says when they were not recognised: then ask the user. size stays mm |
 | `round` | `remove` · `finer` · `keep` | the user's answer for all the small round shapes: remove (taken out of the solid), finer (smaller elements just there, 12 or more a turn), keep (meshed at the element size as they are) |
 | `round_each` | array of object | answers by shape: [{kind: 'hole', radius: 3.18, do: 'remove'}, …]; round for the rest |
 | `wait` | boolean | false: answer at once and go on in the page; state's tetra then tells running, mesh_shown, and at the end made or error (use it for a fine mesh: over about 200,000 tetrahedra takes minutes) |
@@ -133,6 +134,7 @@ Edit → Remesh…: the selected shell parts' meshes made again at about this si
 | Parameter | Type | |
 |---|---|---|
 | `size` (required) | number | element size, mm |
+| `units` | `auto` · `t-mm-s` · `kg-mm-ms` · `g-mm-ms` · `kg-mm-s` · `kg-m-s` · `g-cm-us` · `lbf-in-s` | the units the new nodes and steel are written in; auto (default): the deck's, found from its own steel and aluminium cards. A note says when they were not recognised: then ask the user. size stays mm |
 
 ### `mid_surface`
 
@@ -155,6 +157,7 @@ Edit → Create Elements…: shell elements on each selected surface (a STEP par
 | Parameter | Type | |
 |---|---|---|
 | `size` (required) | number | element size, mm |
+| `units` | `auto` · `t-mm-s` · `kg-mm-ms` · `g-mm-ms` · `kg-mm-s` · `kg-m-s` · `g-cm-us` · `lbf-in-s` | the units the new nodes and steel are written in; auto (default): the deck's, found from its own steel and aluminium cards. A note says when they were not recognised: then ask the user. size stays mm |
 
 ### `includes`
 
