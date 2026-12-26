@@ -418,6 +418,7 @@ The selection mode (the button where the background colour's was, bottom left of
 | Parameter | Type | |
 |---|---|---|
 | `mode` | `part` · `element` · `node` |  |
+| `invert` | boolean | everything of the shown parts not selected instead, in the mode's kind (the context menu's Invert Selection); with delete_elements' selection it keeps only a region |
 | `clear` | boolean | let go of the selection (Esc) |
 | `keep` | boolean | keep the selection and its mode (V) |
 | `restore` | boolean | the kept selection back, its mode too (W) |
@@ -472,6 +473,7 @@ Which tags are shown: all, user (the user's), claude (Claude's) or none; look_at
 | `show` | `all` · `user` · `claude` · `none` |  |
 | `look_at` | string |  |
 | `open` | string | A tag id or label whose card opens (the part, node and element numbers, as a tap on the tag); "": shut it |
+| `select` | string | A tag id or label: the node, element or part it marks becomes the selection, the selection mode going with it (Select in the tag's card) |
 
 ### `tag_pick`
 
