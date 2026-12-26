@@ -1,6 +1,6 @@
 # S-Mesh MCP tools
 
-Generated from the live server's tool list (2026-12-26, 135 tools). Do not edit by hand.
+Generated from the live server's tool list (2026-12-26, 136 tools). Do not edit by hand.
 
 ## Connection and files
 
@@ -948,6 +948,17 @@ Rename an assembly (a 0.5 s press on its row in the ASSEMBLY list). Undone by un
 |---|---|---|
 | `assembly` (required) | integer or string | the assembly: its number or its name |
 | `name` (required) | string |  |
+
+### `edit_assembly`
+
+Put parts into an assembly there is (add) or take parts out of it (remove), as Edit → Add to Assembly / Remove from Assembly do with the selected parts; the parts themselves, their colours and the other assemblies stay. A part may be in more than one assembly: move: true takes the added parts out of the others. Not for RESTS (it follows), and not down to no part (delete_assembly). Undone by undo.
+
+| Parameter | Type | |
+|---|---|---|
+| `assembly` (required) | integer or string | the assembly: its number or its name |
+| `add` | array of integer or string | Parts: list indexes (from the parts command), exact names, name patterns with * (any case), "pid:<PID>", a PID range "pid:<from>-<to>" or the parts of include files "file:<file name pattern>" (e.g. "file:dummy_*.k"; the parts of the files it includes too). Names that match nothing are left out and listed as unmatched; nothing matching at all is an error. |
+| `remove` | array of integer or string | Parts: list indexes (from the parts command), exact names, name patterns with * (any case), "pid:<PID>", a PID range "pid:<from>-<to>" or the parts of include files "file:<file name pattern>" (e.g. "file:dummy_*.k"; the parts of the files it includes too). Names that match nothing are left out and listed as unmatched; nothing matching at all is an error. |
+| `move` | boolean |  |
 
 ### `delete_assembly`
 
