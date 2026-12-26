@@ -1,6 +1,6 @@
 # S-Mesh MCP tools
 
-Generated from the live server's tool list (2026-12-27, 136 tools). Do not edit by hand.
+Generated from the live server's tool list (2026-12-27, 137 tools). Do not edit by hand.
 
 ## Connection and files
 
@@ -658,6 +658,17 @@ Move the camera as a finger or the mouse would, about the point looked at: turn 
 | `pan` | object |  |
 | `target` | array of number |  |
 | `set` | object |  |
+
+### `turn_center`
+
+What the model turns about when dragged, as Option (Alt on Windows) + tap in the view: point [x,y,z] (the nearest node of the shown parts), or x, y as fractions of the view (the nearest visible node there; empty space: as reset), or reset (the centre of Settings → Turn about again). The node is followed through the results' states. Without arguments: what it is now.
+
+| Parameter | Type | |
+|---|---|---|
+| `point` | array of number |  |
+| `x` | number |  |
+| `y` | number |  |
+| `reset` | boolean |  |
 
 ### `part_at`
 
