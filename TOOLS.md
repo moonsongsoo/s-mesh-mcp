@@ -1,6 +1,6 @@
 # S-Mesh MCP tools
 
-Generated from the live server's tool list (2026-12-27, 137 tools). Do not edit by hand.
+Generated from the live server's tool list (2026-12-27, 138 tools). Do not edit by hand.
 
 ## Connection and files
 
@@ -400,6 +400,16 @@ File → Settings → Visualization: gloss 0 (matte) … 50 (default) … 100 (g
 | `step_quality` | `normal` · `fine` |  |
 | `theme` | `system` · `light` · `dark` |  |
 | `assembly_include` | `main` · `sub` | Settings → Assembly: a k deck added as an include (File → Add to Model as Include, open_files as_include) goes into a new main deck (main, default) or into the open deck (sub) |
+
+### `select_within`
+
+Select the elements within a radius (mm) of nodes, as Select Elements within a Radius in the node selection mode's context menu: every element of the shown parts with a node that near (solids inside and 1D elements too). About the selected nodes, or nodes (deck numbers), or a point [x,y,z] of the model. The selection mode becomes element; undo takes it back.
+
+| Parameter | Type | |
+|---|---|---|
+| `radius` (required) | number |  |
+| `nodes` | array of integer |  |
+| `point` | array of number |  |
 
 ### `select_mode`
 
