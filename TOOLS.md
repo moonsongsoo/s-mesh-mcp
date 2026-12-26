@@ -255,7 +255,8 @@ Delete elements by their deck numbers (shells, solids, beams …), as Edit → D
 
 | Parameter | Type | |
 |---|---|---|
-| `elements` (required) | array of integer |  |
+| `elements` | array of integer |  |
+| `nodes` | array of integer | Instead: every element that uses one of these nodes (deck numbers), as Delete Connected Elements in the node selection mode's context menu |
 
 ### `delete_report`
 
