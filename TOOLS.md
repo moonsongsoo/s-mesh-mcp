@@ -553,7 +553,7 @@ _No parameters._
 
 ### `element_quality`
 
-Skills → Element Quality: the selected elements (none selected: those of the selected parts; nothing selected: of every shown part) against limits, at first the ones Create Elements → 2D meshes and smooths by: quad corners 45–135°, triangle corners 40–80°, warpage 15°, sides 0.5 to 1.6 × the element size, aspect 3. The checked elements keep their part's colour, the others are see-through, those outside a limit white (solids inside: white dots). Give limits to change them (shown at once); size: the element size in mm (default: the mesh's, else the median side). go: a limit's worst element in view (again: the next). reset: the meshing defaults. close: the view and selection as before. Returns counts for each limit and its worst elements. Edit → Undo steps back.
+Skills → Element Quality: the selected elements (none selected: those of the selected parts; nothing selected: of every shown part) against limits, at first the ones Create Elements → 2D meshes and smooths by: quad corners 45–135°, triangle corners 40–80°, warpage 15°, sides 0.5 to 1.6 × the element size, aspect 3. While its window is open it follows the selection: select or unselect parts or elements and the counts are theirs at once. The checked elements keep their part's colour, the others are see-through, those outside a limit white (solids inside: white dots). Give limits to change them (shown at once); size: the element size in mm (default: the mesh's, else the median side). go: a limit's worst element in view (again: the next). reset: the meshing defaults. close: the view and selection as before. Returns counts for each limit and its worst elements. Edit → Undo steps back.
 
 | Parameter | Type | |
 |---|---|---|
@@ -568,7 +568,6 @@ Skills → Element Quality: the selected elements (none selected: those of the s
 | `aspect` | number | longest / shortest side |
 | `go` | `quad` · `tri` · `warp` · `short` · `long` · `aspect` |  |
 | `reset` | boolean |  |
-| `again` | boolean | start over on what is selected now |
 | `close` | boolean |  |
 
 ### `find_glass`
