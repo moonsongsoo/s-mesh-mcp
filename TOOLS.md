@@ -1,6 +1,6 @@
 # S-Mesh MCP tools
 
-Generated from the live server's tool list (2026-12-28, 139 tools). Do not edit by hand.
+Generated from the live server's tool list (2026-12-28, 140 tools). Do not edit by hand.
 
 ## Connection and files
 
@@ -149,6 +149,7 @@ Smooth More (the window after Create Elements): more smoothing passes on the las
 | Parameter | Type | |
 |---|---|---|
 | `passes` | integer | at most this many passes (default 40) |
+| `back` | boolean | instead: the nodes back where they were before the last smoothing (the window's Back to the smoothing before) |
 
 ### `create_elements`
 
@@ -549,6 +550,26 @@ Skills → Deck Check: checks the k deck (with its includes, offsets and transfo
 Skills → Deck Check → Clear: its list and white dots go away.
 
 _No parameters._
+
+### `element_quality`
+
+Skills → Element Quality: the selected elements (none selected: those of the selected parts; nothing selected: of every shown part) against limits, at first the ones Create Elements → 2D meshes and smooths by: quad corners 45–135°, triangle corners 40–80°, warpage 15°, sides 0.5 to 1.6 × the element size, aspect 3. The checked elements keep their part's colour, the others are see-through, those outside a limit white (solids inside: white dots). Give limits to change them (shown at once); size: the element size in mm (default: the mesh's, else the median side). go: a limit's worst element in view (again: the next). reset: the meshing defaults. close: the view and selection as before. Returns counts for each limit and its worst elements. Edit → Undo steps back.
+
+| Parameter | Type | |
+|---|---|---|
+| `size` | number | element size, mm |
+| `quad_min` | number | ° |
+| `quad_max` | number | ° |
+| `tri_min` | number | ° |
+| `tri_max` | number | ° |
+| `warp` | number | ° |
+| `side_min` | number | × size |
+| `side_max` | number | × size |
+| `aspect` | number | longest / shortest side |
+| `go` | `quad` · `tri` · `warp` · `short` · `long` · `aspect` |  |
+| `reset` | boolean |  |
+| `again` | boolean | start over on what is selected now |
+| `close` | boolean |  |
 
 ### `find_glass`
 
