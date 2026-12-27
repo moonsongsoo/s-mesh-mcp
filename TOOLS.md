@@ -502,7 +502,7 @@ _No parameters._
 
 ### `measure`
 
-Skills → Measure. kind distance (two points: the distance between their nearest shown nodes, a yellow line with its label) or point (one point: displacement, velocity or acceleration of its nearest node over time; quantity u, v or a; relative to the reference point when one is set). points: model points [[x,y,z], …] (as drawn), or pick true: the person taps them. With results open (2 states or more) the nodes follow the results and the answer has the curve over time [[t, value], …] with its max and min; the curve shows in a panel on the view. Without arguments: the measurements so far.
+Skills → Measure. kind distance (two points: the distance between their nearest shown nodes, a yellow line with its label) or point (one point: displacement, velocity or acceleration of its nearest node over time; quantity u, v or a; relative to the reference point when one is set). points: model points [[x,y,z], …] (as drawn), or pick true: the person taps them. With results open (2 states or more) the nodes follow the results and the answer has the curve over time [[t, value], …] with its max and min (an implicit run: over its step numbers); the curve shows in a panel on the view. Without arguments: the measurements so far.
 
 | Parameter | Type | |
 |---|---|---|
@@ -753,7 +753,7 @@ File → Open Results: a .zmh results file (or an older view3d.bin, the 3D view 
 
 ### `results`
 
-The results shown on the model (after open_results): pick the state (frame, 0 = first, -1 = last, or time: the nearest state), the contour (field: a key from fields, or parts for the parts' own colours), play the animation or stop it, close them. On a keyboard the arrow keys do it: right / left one state on / back, down the first state, up the last. Returns what is shown.
+The results shown on the model (after open_results): pick the state (frame, 0 = first, -1 = last, or time: the nearest state), the contour (field: a key from fields, or parts for the parts' own colours), play the animation or stop it, close them. On a keyboard the arrow keys do it: right / left one state on / back, down the first state, up the last. For an implicit run the page shows "i = <step>" instead of the time (implicit_step). Returns what is shown.
 
 | Parameter | Type | |
 |---|---|---|
