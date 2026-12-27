@@ -1,6 +1,6 @@
 # S-Mesh MCP tools
 
-Generated from the live server's tool list (2026-12-27, 138 tools). Do not edit by hand.
+Generated from the live server's tool list (2026-12-28, 139 tools). Do not edit by hand.
 
 ## Connection and files
 
@@ -813,6 +813,16 @@ Until 2026-12-22 S-Mesh kept the view of a model (colours, hidden parts, tags, a
 | Parameter | Type | |
 |---|---|---|
 | `ask` | boolean |  |
+
+### `offer_in_new_tab`
+
+Offer a model for a tab of its own on this device, e.g. a part analysis cut out of the full model open here: the page shows a bar with "Open in New Tab"; when the user taps it, a new S-Mesh tab opens with the model (and its results, if given), and the model open here stays untouched. Use it where you cannot open a tab yourself (a tablet or phone); browsers open a tab only on the user's own tap, so ask the user to tap it. The new tab then shows in live_pages. The files wait in the user's browser (24 hours). Without paths: takes the offer away.
+
+| Parameter | Type | |
+|---|---|---|
+| `paths` | array of string | Files: `"myfiles:<name>"` (My Files) or `"upload:<id>"` (from `upload_file` or `upload_url`) |
+| `results` | array of string | Files: `"myfiles:<name>"` (My Files) or `"upload:<id>"` (from `upload_file` or `upload_url`) |
+| `name` | string | shown in the bar; default the first file's name |
 
 ### `session`
 
