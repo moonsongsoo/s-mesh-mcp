@@ -129,11 +129,13 @@ Edit → Create Elements → 3D…: each selected solid (a STEP part whose faces
 
 ### `remesh`
 
-Edit → Remesh…: the selected shell parts' meshes made again at about this size keeping their flow (rings round holes, rows along flanges and bends), on this device: triangle pairs made quads where good, every side cut into the same number of parts (round(median side / size)), triangles split round one small inner triangle (no two triangles share a side or a node), then smoothing on the surface away from borders, holes and bends. Each result is a new part '<part> remesh <size> mm' in its own k file included in the deck; the original stays, hidden. The smoothing window follows (smooth_more); Edit → Undo (undo) takes it back. parts: the shell parts (default: the selected parts).
+Edit → Remesh…: the selected shell elements meshed again in place, in their own part, on this device (element selection mode: those; node mode: the elements of the selected nodes; part mode: every element of the parts). Elements that lie on a STEP surface of the model are meshed on that surface (its lines and points carry nodes, every new node is put on it and checked); the others on a smooth surface made from the elements, used for this only and gone afterwards. Create Elements → 2D's rules, worked to the limits of Element Quality (its window's, if open): several tries for a small patch, then the nodes of the elements still outside are moved. The elements around stay as they are and stay joined: sides they share are not divided, nodes other cards use stay. Sets that held all of the elements get the new ones. The new elements are selected; Edit → Undo (undo) takes it back. size: mm (default: the usual side of the parts' elements); elements / nodes: deck numbers, or parts, instead of the selection. Returns elements and those outside the limits before and after, nodes on the surface, elements left as they were where the size does not fit. If some stay outside, select more of the elements around them.
 
 | Parameter | Type | |
 |---|---|---|
-| `size` (required) | number | element size, mm |
+| `size` | number | element size, mm |
+| `elements` | array of integer |  |
+| `nodes` | array of integer |  |
 | `units` | `auto` · `t-mm-s` · `kg-mm-ms` · `g-mm-ms` · `kg-mm-s` · `kg-m-s` · `g-cm-us` · `lbf-in-s` | the units the new nodes and steel are written in; auto (default): the deck's, found from its own steel and aluminium cards. A note says when they were not recognised: then ask the user. size stays mm |
 
 ### `mid_surface`
