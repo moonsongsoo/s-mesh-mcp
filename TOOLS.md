@@ -406,7 +406,7 @@ File → Settings → Visualization: gloss 0 (matte) … 50 (default) … 100 (g
 
 ### `debug_info`
 
-View → Debug Info (admin and beta accounts): the readout left of the model's name, on or off (kept in this browser), and its numbers now: the page's JS memory (null where the browser does not tell it, as Safari), the model data held, graphics memory, undo steps, late_events (clicks, moves and keys that waited over 50 ms in the last 5 s), the longest wait in the last minute, work running or waiting, background workers, event listeners on the page. The memory of workers is not included. on omitted: only tells.
+View → Debug Info (admin and beta accounts): the readout left of the model's name, on or off (kept in this browser), and its numbers now: the page's JS memory (null where the browser does not tell it, as Safari), the model data held (counted while the page is not in use; null until then), graphics memory, undo steps, late_events (clicks, moves and keys that waited over 50 ms in the last 5 s), the longest wait in the last minute, work running or waiting, background workers, event listeners on the page. The memory of workers is not included. on omitted: only tells.
 
 | Parameter | Type | |
 |---|---|---|
