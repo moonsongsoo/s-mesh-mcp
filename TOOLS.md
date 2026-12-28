@@ -794,6 +794,7 @@ The results shown on the model (after open_results): pick the state (frame, 0 = 
 | `loop` | boolean | with play: start again after the last state (0.5 s hold) until stopped (play: false, or the Play button) |
 | `close` | boolean |  |
 | `max` | number,null | the top of the colour scale of the shown field (above 0; null: the field's own maximum). 0 and below show in silver |
+| `levels` | integer | the contour in that many equal colour levels with clean borders, 8 to 256; 0: the gradient (default) |
 | `ref` | any | the reference point (as in a 3D results view): [x, y, z] (the result node nearest that model point as shown), "pick" (the next tap on the model sets it), or null (off). The model is drawn with its displacement taken off; the displacement field u becomes \|u − u_ref\| |
 
 ### `open_files`
