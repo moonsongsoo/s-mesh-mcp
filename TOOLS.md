@@ -463,7 +463,7 @@ The selection mode (the button where the background colour's was, bottom left of
 
 ### `tags`
 
-List the tags on the model (pins with a note; 'user' = the user's, blue 1, 2 …; 'claude' = Claude's, orange C1, C2 …): id, label, by, on (what it marks: node, element — an element face, its corners given — or part), text, part (name, PID), the deck's numbers as the tag's card shows them (node; element and its corner nodes; elements around a node), point (where its node, or the element's centre, is now), new (the user's tags not read yet; listing them marks them read). Also what is shown and whether Add Tag is waiting for a tap.
+List the tags on the model (pins with a note; 'user' = the user's, blue 1, 2 …; 'claude' = Claude's, orange C1, C2 …): id, label, by, on (what it marks: node, element — an element face, its corners given —, part, or coordinate: a fixed point of space on no part), text, part (name, PID), the deck's numbers as the tag's card shows them (node; element and its corner nodes; elements around a node), point (where its node, or the element's centre, is now), new (the user's tags not read yet; listing them marks them read). Also what is shown and whether Add Tag is waiting for a tap.
 
 | Parameter | Type | |
 |---|---|---|
@@ -471,12 +471,12 @@ List the tags on the model (pins with a note; 'user' = the user's, blue 1, 2 …
 
 ### `add_tag`
 
-Put Claude's tag (orange C1, C2 …) on the model with a short note: at point [x, y, z] (the nearest node of the shown parts, or of `part`), or at a point of the view (x, y as fractions, 0,0 top left). on: what it marks — node (default: that node, a dot), element (the element face there: its outline is drawn) or part (the whole part: its name shows before the note). The tag follows the model when results move it.
+Put Claude's tag (orange C1, C2 …) on the model with a short note: at point [x, y, z] (the nearest node of the shown parts, or of `part`), or at a point of the view (x, y as fractions, 0,0 top left). on: what it marks — node (default: that node, a dot), element (the element face there: its outline is drawn) part (the whole part: its name shows before the note) or coordinate (exactly the point [x, y, z] given, in the model's coordinates, on no part; needs point). A tag on a node, element or part follows the model when results move it; one on a coordinate stays.
 
 | Parameter | Type | |
 |---|---|---|
 | `text` | string |  |
-| `on` | `node` · `element` · `part` |  |
+| `on` | `node` · `element` · `part` · `coordinate` |  |
 | `point` | array of number |  |
 | `part` | string | Index, name or pid:<PID>: only that part's nodes |
 | `x` | number |  |
@@ -484,12 +484,13 @@ Put Claude's tag (orange C1, C2 …) on the model with a short note: at point [x
 
 ### `edit_tag`
 
-Change a tag's note (either person's tag).
+Change a tag's note (either person's tag), or move a tag on a coordinate to another point [x, y, z].
 
 | Parameter | Type | |
 |---|---|---|
 | `id` (required) | string |  |
-| `text` (required) | string |  |
+| `text` | string |  |
+| `point` | array of number |  |
 
 ### `delete_tag`
 
@@ -513,12 +514,12 @@ Which tags are shown: all, user (the user's), claude (Claude's) or none; look_at
 
 ### `tag_pick`
 
-Add Tag as the person does it: the next tap on the model puts the user's tag there (on: false stops); kind: node, element or part (Tags → Tag on, kept in this browser). Without kind, Tag on follows the selection mode (select_mode), and when nodes / elements / parts are already selected in it, a tag goes on each of them at once (one Undo takes them away).
+Add Tag as the person does it: the next tap on the model puts the user's tag there (on: false stops); kind: node, element or part (Tags → Tag on, kept in this browser), or coordinate: the window for x, y, z opens for the person to fill in. Without kind, Tag on follows the selection mode (select_mode), and when nodes / elements / parts are already selected in it, a tag goes on each of them at once (one Undo takes them away).
 
 | Parameter | Type | |
 |---|---|---|
 | `on` | boolean |  |
-| `kind` | `node` · `element` · `part` |  |
+| `kind` | `node` · `element` · `part` · `coordinate` |  |
 
 ### `compare_results`
 
