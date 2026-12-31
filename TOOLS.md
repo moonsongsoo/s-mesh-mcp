@@ -1,6 +1,6 @@
 # S-Mesh MCP tools
 
-Generated from the live server's tool list (2026-12-31, 143 tools). Do not edit by hand.
+Generated from the live server's tool list (2026-12-31, 145 tools). Do not edit by hand.
 
 ## Connection and files
 
@@ -254,7 +254,7 @@ _No parameters._
 
 ### `add_keyword`
 
-Add keywords written as LS-DYNA text to the open k deck (Edit → Create Keyword…): one or more whole keyword blocks (10-column fields, or commas), put before *END of file (an include's name; default the main deck, or the include worked on). The text is looked through first: spelling of the names, columns, values, number of cards, a curve's abscissa, numbers already taken (the next free one named), sets / curves / parts / materials / sections named that are nowhere. problems lists them with their line; when there is an error nothing is added unless force is true. fix: put right what has a plain fix (fixable in problems) before that; the answer has the text as added. check_only: only look, add nothing. After it the list the keyword belongs to is open at its row on the user's screen and shows where it acts, and deck_check compares Deck Check before and after. Numbers in the text are the file's own (an include's offsets are not in them). Edit → Undo (undo) takes it out.
+Add keywords written as LS-DYNA text to the open k deck (Edit → Create Keyword…): one or more whole keyword blocks (10-column fields, or commas), put before *END of file (an include's name; default the main deck, or the include worked on). Not sure of a card: keyword_fields gives its fields and a template. The text is looked through first: spelling of the names, columns, values, number of cards, a curve's abscissa, numbers already taken (the next free one named), sets / curves / parts / materials / sections named that are nowhere. problems lists them with their line; when there is an error nothing is added unless force is true. fix: put right what has a plain fix (fixable in problems) before that; the answer has the text as added. check_only: only look, add nothing. After it the list the keyword belongs to is open at its row on the user's screen and shows where it acts, and deck_check compares Deck Check before and after. Numbers in the text are the file's own (an include's offsets are not in them). Edit → Undo (undo) takes it out.
 
 | Parameter | Type | |
 |---|---|---|
@@ -263,6 +263,14 @@ Add keywords written as LS-DYNA text to the open k deck (Edit → Create Keyword
 | `fix` | boolean |  |
 | `force` | boolean |  |
 | `check_only` | boolean |  |
+
+### `keyword_fields`
+
+What an LS-DYNA keyword's cards hold, from PyDyna's description of the keywords: each card's fields with their column widths, types and defaults, and text ready to fill in (a $# line of names over each card) for add_keyword. Look here before writing a keyword you are not sure of. keyword: its name (with or without *). A wrong name: the names nearest to it. Defaults are PyDyna's; what a value means is in the LS-DYNA manual.
+
+| Parameter | Type | |
+|---|---|---|
+| `keyword` (required) | string |  |
 
 ### `delete_keyword`
 
@@ -789,6 +797,17 @@ _No parameters._
 File → New: close the model (unsaved changes are dropped).
 
 _No parameters._
+
+### `particles`
+
+The particles in the open results: the gas of *AIRBAG_PARTICLE or *PARTICLE_BLAST (one cloud for each gas: in a blast 1 is the explosive's products and 2 the air), SPH and discrete spheres (*ELEMENT_DISCRETE_SPHERE; these are parts of the model too). Without parameters: the clouds with what is drawn of them. cloud: its number (or all of them without it); show: draw it; color: solid, auto (as its part, or as the contour when it has that field), or a field's key (v velocity, p pressure, vm, ep, ro); left: also draw the gas that has left the bag or the air domain. Large clouds are thinned in the file (n of total).
+
+| Parameter | Type | |
+|---|---|---|
+| `cloud` | integer |  |
+| `show` | boolean |  |
+| `color` | string |  |
+| `left` | boolean |  |
 
 ### `result_values`
 
