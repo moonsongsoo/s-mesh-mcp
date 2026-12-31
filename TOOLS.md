@@ -254,13 +254,15 @@ _No parameters._
 
 ### `delete_keyword`
 
-Delete keyword blocks from the model's k files: list bc (LOADS & BCs, indexes from loads_bcs), control (control_cards) or misc (misc_cards; not *KEYWORD); index or indexes. The whole block goes, from its keyword line to the next keyword ("$" lines after its last card stay). entries: only these data lines of the one block (1 = its first), for keywords whose every line is an item of its own (*BOUNDARY_SPC_NODE / _SET, *LOAD_NODE_POINT / _SET, *LOAD_SEGMENT_SET, *LOAD_RIGID_BODY, *INITIAL_VELOCITY_NODE, *CONSTRAINED_SPOTWELD, _EXTRA_NODES_, _RIGID_BODIES, *ELEMENT_MASS, _DISCRETE, _SEATBELT_ACCELEROMETER). What the block named (sets, curves …) is kept: not_used_now lists those no card names any more; still_named_by and may_be_named_by list cards that name a deleted curve, box, coordinate system, parameter …. The user sees a window with the same. The indexes change after it: give all of one deletion at once. Edit → Undo (undo) takes it back.
+Delete keyword blocks from the model's k files: list bc (LOADS & BCs, indexes from loads_bcs), control (control_cards) misc (misc_cards; not *KEYWORD) or contact (contacts), by index or indexes; or mat / section by ids (numbers in the model, refs lists them), only those no *PART uses. For mat, section and contact: when curves, tables or sets are used by no card but the deleted ones, nothing is deleted yet and the answer has needs_answer with their list: ask the user, then call again with related delete (they go too) or keep. The whole block goes, from its keyword line to the next keyword ("$" lines after its last card stay). entries: only these data lines of the one block (1 = its first), for keywords whose every line is an item of its own (*BOUNDARY_SPC_NODE / _SET, *LOAD_NODE_POINT / _SET, *LOAD_SEGMENT_SET, *LOAD_RIGID_BODY, *INITIAL_VELOCITY_NODE, *CONSTRAINED_SPOTWELD, _EXTRA_NODES_, _RIGID_BODIES, *ELEMENT_MASS, _DISCRETE, _SEATBELT_ACCELEROMETER). What the block named (sets, curves …) is kept: not_used_now lists those no card names any more; still_named_by and may_be_named_by list cards that name a deleted curve, box, coordinate system, parameter …. The user sees a window with the same. The indexes change after it: give all of one deletion at once. Edit → Undo (undo) takes it back.
 
 | Parameter | Type | |
 |---|---|---|
-| `list` (required) | `bc` · `control` · `misc` |  |
+| `list` (required) | `bc` · `control` · `misc` · `contact` · `mat` · `section` |  |
 | `index` | integer |  |
 | `indexes` | array of integer |  |
+| `ids` | array of integer |  |
+| `related` | `delete` · `keep` | the user's answer about the curves and sets only the deleted cards use |
 | `entries` | array of integer |  |
 
 ### `delete_elements`
