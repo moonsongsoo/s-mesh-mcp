@@ -1,6 +1,6 @@
 # S-Mesh MCP tools
 
-Generated from the live server's tool list (2026-12-31, 145 tools). Do not edit by hand.
+Generated from the live server's tool list (2027-01-01, 145 tools). Do not edit by hand.
 
 ## Connection and files
 
@@ -101,6 +101,7 @@ Edit → Align Element Normals. Without seed: shows the shells of the parts (par
 
 | Parameter | Type | |
 |---|---|---|
+| `parts` | array of integer or string | Parts: list indexes (from the parts command), exact names, name patterns with * (any case), "pid:<PID>", a PID range "pid:<from>-<to>" or the parts of include files "file:<file name pattern>" (e.g. "file:dummy_*.k"; the parts of the files it includes too). Names that match nothing are left out and listed as unmatched; nothing matching at all is an error. |
 | `elements` | array of integer | deck element numbers |
 | `seed` | integer | the element whose way round the others take |
 | `off` | boolean |  |
@@ -122,6 +123,7 @@ Edit → Create Elements → 3D…: each selected solid (a STEP part whose faces
 | Parameter | Type | |
 |---|---|---|
 | `size` (required) | number | element size, mm |
+| `parts` | array of integer or string | Parts: list indexes (from the parts command), exact names, name patterns with * (any case), "pid:<PID>", a PID range "pid:<from>-<to>" or the parts of include files "file:<file name pattern>" (e.g. "file:dummy_*.k"; the parts of the files it includes too). Names that match nothing are left out and listed as unmatched; nothing matching at all is an error. |
 | `units` | `auto` · `t-mm-s` · `kg-mm-ms` · `g-mm-ms` · `kg-mm-s` · `kg-m-s` · `g-cm-us` · `lbf-in-s` | the units the new nodes and steel are written in; auto (default): the deck's, found from its own steel and aluminium cards. A note says when they were not recognised: then ask the user. size stays mm |
 | `round` | `remove` · `finer` · `keep` | the user's answer for all the small round shapes: remove (taken out of the solid), finer (smaller elements just there, 12 or more a turn), keep (meshed at the element size as they are) |
 | `round_each` | array of object | answers by shape: [{kind: 'hole', radius: 3.18, do: 'remove'}, …]; round for the rest |
@@ -136,13 +138,16 @@ Edit → Remesh…: the selected shell elements meshed again in place, in their 
 | `size` | number | element size, mm |
 | `elements` | array of integer |  |
 | `nodes` | array of integer |  |
+| `parts` | array of integer or string | Parts: list indexes (from the parts command), exact names, name patterns with * (any case), "pid:<PID>", a PID range "pid:<from>-<to>" or the parts of include files "file:<file name pattern>" (e.g. "file:dummy_*.k"; the parts of the files it includes too). Names that match nothing are left out and listed as unmatched; nothing matching at all is an error. |
 | `units` | `auto` · `t-mm-s` · `kg-mm-ms` · `g-mm-ms` · `kg-mm-s` · `kg-m-s` · `g-cm-us` · `lbf-in-s` | the units the new nodes and steel are written in; auto (default): the deck's, found from its own steel and aluminium cards. A note says when they were not recognised: then ask the user. size stays mm |
 
 ### `mid_surface`
 
 Edit → Mid Surface: the mid surface of each selected thin solid (a STEP part whose faces close), made on this device: the faces a thickness apart are paired, one side of each pair moved half the thickness into the solid. Adds '<part> mid surface' (a surface) after it and hides the solid; Edit → Undo (undo) takes it back. parts: the solids (default: the selected parts).
 
-_No parameters._
+| Parameter | Type | |
+|---|---|---|
+| `parts` | array of integer or string | Parts: list indexes (from the parts command), exact names, name patterns with * (any case), "pid:<PID>", a PID range "pid:<from>-<to>" or the parts of include files "file:<file name pattern>" (e.g. "file:dummy_*.k"; the parts of the files it includes too). Names that match nothing are left out and listed as unmatched; nothing matching at all is an error. |
 
 ### `smooth_more`
 
@@ -160,6 +165,7 @@ Edit → Create Elements → 2D: shell elements on each selected surface (a STEP
 | Parameter | Type | |
 |---|---|---|
 | `size` (required) | number | element size, mm |
+| `parts` | array of integer or string | Parts: list indexes (from the parts command), exact names, name patterns with * (any case), "pid:<PID>", a PID range "pid:<from>-<to>" or the parts of include files "file:<file name pattern>" (e.g. "file:dummy_*.k"; the parts of the files it includes too). Names that match nothing are left out and listed as unmatched; nothing matching at all is an error. |
 | `units` | `auto` · `t-mm-s` · `kg-mm-ms` · `g-mm-ms` · `kg-mm-s` · `kg-m-s` · `g-cm-us` · `lbf-in-s` | the units the new nodes and steel are written in; auto (default): the deck's, found from its own steel and aluminium cards. A note says when they were not recognised: then ask the user. size stays mm |
 
 ### `includes`
