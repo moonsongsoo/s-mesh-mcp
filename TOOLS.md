@@ -800,7 +800,7 @@ _No parameters._
 
 ### `particles`
 
-The particles in the open results: the gas of *AIRBAG_PARTICLE or *PARTICLE_BLAST (one cloud for each gas: in a blast 1 is the explosive's products and 2 the air), SPH and discrete spheres (*ELEMENT_DISCRETE_SPHERE; these are parts of the model too). Without parameters: the clouds with what is drawn of them. cloud: its number (or all of them without it); show: draw it; color: solid, auto (as its part, or as the contour when it has that field), or a field's key (v velocity, p pressure, vm, ep, ro); left: also draw the gas that has left the bag or the air domain. Large clouds are thinned in the file (n of total).
+The particles in the open results: the gas of *AIRBAG_PARTICLE or *PARTICLE_BLAST (one cloud for each gas: in a blast 1 is the explosive's products and 2 the air, drawn see-through as a haze), SPH and discrete spheres (*ELEMENT_DISCRETE_SPHERE; these are parts of the model too). Without parameters: the clouds with what is drawn of them. cloud: its number (or all of them without it); show: draw it; color: solid, auto (as its part, or as the contour when it has that field), or a field's key (v velocity, p pressure, vm, ep, ro); left: also draw the gas that has left the bag or the air domain. Large clouds are thinned in the file (n of total).
 
 | Parameter | Type | |
 |---|---|---|
