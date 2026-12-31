@@ -1,6 +1,6 @@
 # S-Mesh MCP tools
 
-Generated from the live server's tool list (2026-12-28, 141 tools). Do not edit by hand.
+Generated from the live server's tool list (2026-12-31, 142 tools). Do not edit by hand.
 
 ## Connection and files
 
@@ -251,6 +251,17 @@ Delete parts from the model, as the context menu's (or the Edit menu's) Delete P
 Undo the last Delete Parts (Edit → Undo, ⌘Z): the model as it was, the parts back with their colours and hidden state. Up to 10 deletes back; opening another model clears it.
 
 _No parameters._
+
+### `delete_keyword`
+
+Delete keyword blocks from the model's k files: list bc (LOADS & BCs, indexes from loads_bcs), control (control_cards) or misc (misc_cards; not *KEYWORD); index or indexes. The whole block goes, from its keyword line to the next keyword ("$" lines after its last card stay). entries: only these data lines of the one block (1 = its first), for keywords whose every line is an item of its own (*BOUNDARY_SPC_NODE / _SET, *LOAD_NODE_POINT / _SET, *LOAD_SEGMENT_SET, *LOAD_RIGID_BODY, *INITIAL_VELOCITY_NODE, *CONSTRAINED_SPOTWELD, _EXTRA_NODES_, _RIGID_BODIES, *ELEMENT_MASS, _DISCRETE, _SEATBELT_ACCELEROMETER). What the block named (sets, curves …) is kept: not_used_now lists those no card names any more; still_named_by and may_be_named_by list cards that name a deleted curve, box, coordinate system, parameter …. The user sees a window with the same. The indexes change after it: give all of one deletion at once. Edit → Undo (undo) takes it back.
+
+| Parameter | Type | |
+|---|---|---|
+| `list` (required) | `bc` · `control` · `misc` |  |
+| `index` | integer |  |
+| `indexes` | array of integer |  |
+| `entries` | array of integer |  |
 
 ### `delete_elements`
 
