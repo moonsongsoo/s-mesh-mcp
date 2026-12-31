@@ -1,6 +1,6 @@
 # S-Mesh MCP tools
 
-Generated from the live server's tool list (2026-12-31, 142 tools). Do not edit by hand.
+Generated from the live server's tool list (2026-12-31, 143 tools). Do not edit by hand.
 
 ## Connection and files
 
@@ -251,6 +251,18 @@ Delete parts from the model, as the context menu's (or the Edit menu's) Delete P
 Undo the last Delete Parts (Edit → Undo, ⌘Z): the model as it was, the parts back with their colours and hidden state. Up to 10 deletes back; opening another model clears it.
 
 _No parameters._
+
+### `add_keyword`
+
+Add keywords written as LS-DYNA text to the open k deck (Edit → Create Keyword…): one or more whole keyword blocks (10-column fields, or commas), put before *END of file (an include's name; default the main deck, or the include worked on). The text is looked through first: spelling of the names, columns, values, number of cards, a curve's abscissa, numbers already taken (the next free one named), sets / curves / parts / materials / sections named that are nowhere. problems lists them with their line; when there is an error nothing is added unless force is true. fix: put right what has a plain fix (fixable in problems) before that; the answer has the text as added. check_only: only look, add nothing. After it the list the keyword belongs to is open at its row on the user's screen and shows where it acts, and deck_check compares Deck Check before and after. Numbers in the text are the file's own (an include's offsets are not in them). Edit → Undo (undo) takes it out.
+
+| Parameter | Type | |
+|---|---|---|
+| `text` (required) | string |  |
+| `file` | string |  |
+| `fix` | boolean |  |
+| `force` | boolean |  |
+| `check_only` | boolean |  |
 
 ### `delete_keyword`
 
